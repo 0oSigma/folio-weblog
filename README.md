@@ -1,4 +1,4 @@
-# hairline-web
+# folio-weblog
 
 An Agent Skill for building clean, interactive **research blogs** and **project pages** (also works well for other domains).
 
@@ -8,10 +8,10 @@ An Agent Skill for building clean, interactive **research blogs** and **project 
 
 ## Live Demos · 在线效果
 
-### 1. Research Blog & Benchmark Showcase — [WarpCraft](https://0osigma.github.io/hairline-web/warpcraft/) (`paper-amber`)
+### 1. Research Blog & Benchmark Showcase — [WarpCraft](https://0osigma.github.io/folio-weblog/warpcraft/) (`paper-amber`)
 
 <p align="center">
-  <a href="https://0osigma.github.io/hairline-web/warpcraft/">
+  <a href="https://0osigma.github.io/folio-weblog/warpcraft/">
     <img src="assets/warpcraft-hero.png" alt="WarpCraft Hero" width="100%">
   </a>
 </p>
@@ -19,12 +19,12 @@ An Agent Skill for building clean, interactive **research blogs** and **project 
 <table>
   <tr>
     <td width="50%">
-      <a href="https://0osigma.github.io/hairline-web/warpcraft/#leaderboard">
+      <a href="https://0osigma.github.io/folio-weblog/warpcraft/#leaderboard">
         <img src="assets/warpcraft-leaderboard.png" alt="WarpCraft Leaderboard" width="100%">
       </a>
     </td>
     <td width="50%">
-      <a href="https://0osigma.github.io/hairline-web/warpcraft/#trajectories">
+      <a href="https://0osigma.github.io/folio-weblog/warpcraft/#trajectories">
         <img src="assets/warpcraft-trajectories.png" alt="WarpCraft Trajectories" width="100%">
       </a>
     </td>
@@ -32,35 +32,35 @@ An Agent Skill for building clean, interactive **research blogs** and **project 
 </table>
 
 <p align="center">
-  <a href="https://0osigma.github.io/hairline-web/warpcraft/#explainer">
+  <a href="https://0osigma.github.io/folio-weblog/warpcraft/#explainer">
     <img src="assets/warpcraft-explainer.png" alt="WarpCraft Interactive Roofline & Verification Explainer" width="88%">
   </a>
 </p>
 
-> Live demo: https://0osigma.github.io/hairline-web/warpcraft/ (supports 4 presets, Light/Dark mode, and EN/中文 toggle in the top bar)
+> Live demo: https://0osigma.github.io/folio-weblog/warpcraft/ (supports 4 presets, Light/Dark mode, and EN/中文 toggle in the top bar)
 
 ---
 
-### 2. Cross-Domain Example — [BrewAtlas](https://0osigma.github.io/hairline-web/brewatlas/) (`editorial-teal`)
+### 2. Cross-Domain Example — [BrewAtlas](https://0osigma.github.io/folio-weblog/brewatlas/) (`editorial-teal`)
 
 To verify the skill isn't locked to AI/CS papers, here's a coffee extraction monograph generated with the same skill:
 
 <table>
   <tr>
     <td width="50%">
-      <a href="https://0osigma.github.io/hairline-web/brewatlas/">
+      <a href="https://0osigma.github.io/folio-weblog/brewatlas/">
         <img src="assets/brewatlas-hero.png" alt="BrewAtlas Hero" width="100%">
       </a>
     </td>
     <td width="50%">
-      <a href="https://0osigma.github.io/hairline-web/brewatlas/#control-chart">
+      <a href="https://0osigma.github.io/folio-weblog/brewatlas/#control-chart">
         <img src="assets/brewatlas-lab.png" alt="BrewAtlas Interactive Extraction Lab" width="100%">
       </a>
     </td>
   </tr>
 </table>
 
-> Live demo: https://0osigma.github.io/hairline-web/brewatlas/ · All demos hub: https://0osigma.github.io/hairline-web/
+> Live demo: https://0osigma.github.io/folio-weblog/brewatlas/ · All demos hub: https://0osigma.github.io/folio-weblog/
 
 ---
 
@@ -68,19 +68,19 @@ To verify the skill isn't locked to AI/CS papers, here's a coffee extraction mon
 
 ```bash
 # Install via skills CLI (Antigravity / Claude Code / Codex / Cursor)
-npx skills add 0oSigma/hairline-web
+npx skills add 0oSigma/folio-weblog
 ```
 
 Or clone directly into your global skills directory:
 
 ```bash
-git clone https://github.com/0oSigma/hairline-web.git ~/.agents/skills/hairline-web
+git clone https://github.com/0oSigma/folio-weblog.git ~/.agents/skills/folio-weblog
 ```
 
 Usage prompt example:
 
-> "Build an interactive research blog for my paper using the `hairline-web` skill."
-> 「用 `hairline-web` 给我的论文 / 项目做一个交互式科研 Blog 页面。」
+> "Build an interactive research blog for my paper using the `folio-weblog` skill."
+> 「用 `folio-weblog` 给我的论文 / 项目做一个交互式科研 Blog 页面。」
 
 ---
 
@@ -106,7 +106,7 @@ python3 scripts/audit_page.py docs/warpcraft/index.html
 ## Structure
 
 ```text
-hairline-web/
+folio-weblog/
 ├── SKILL.md                       # Workflow, layout archetypes & guardrails
 ├── references/
 │   ├── design-tokens.md           # Light/dark presets, typography & spacing

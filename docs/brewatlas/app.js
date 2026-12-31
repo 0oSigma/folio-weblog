@@ -182,7 +182,7 @@
       note1_a: 'Bicarbonate alkalinity (KH) above 55 ppm neutralizes delicate malic and citric acids, flattening bright Kenyan or Ethiopian coffees into chalky sweetness. Keeping KH near 20–30 ppm while supplying magnesium ions (Mg²⁺) enhances aromatic fruit extraction cleanly.',
       note2_q: 'Field Note B · Flat burrs vs. conical burrs in filter brewing',
       note2_a: 'Unimodal flat burrs tighten the particle-size distribution around 600–650 µm, allowing higher extraction yields (~21%) with crystal flavor separation. Conical burrs produce a mild bimodal fines tail that adds creamy body and tactile sweetness at slightly lower extraction yields.',
-      footer_note: 'Cross-domain monograph built with the <code>hairline-web</code> skill',
+      footer_note: 'Cross-domain monograph built with the <code>folio-weblog</code> skill',
       back_top: 'Back to top ↑'
     },
     zh: {
@@ -227,7 +227,7 @@
       note1_a: '碳酸氢盐碱度（KH）超过 55 ppm 时会大量中和精致的苹果酸与柠檬酸，让明亮的肯尼亚或埃塞俄比亚变得发闷寡淡。将 KH 维持在 20–30 ppm 并保留适量镁离子（Mg²⁺），能最大化析出果香与清晰甜感。',
       note2_q: '手记 B · 平刀与锥刀在滤泡冲煮中的风味差异',
       note2_a: '单峰平刀将粒径紧密集中在 600–650 µm，使 21% 左右的高萃取依然保持水晶般风味分离度；锥刀适度的双峰细粉尾分布则在略低萃取率下赋予更柔滑的奶油触感与绵长甜韵。',
-      footer_note: '使用 <code>hairline-web</code> skill 生成的跨领域感官专刊示例',
+      footer_note: '使用 <code>folio-weblog</code> skill 生成的跨领域感官专刊示例',
       back_top: '返回顶部 ↑'
     }
   };

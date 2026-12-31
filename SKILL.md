@@ -1,5 +1,5 @@
 ---
-name: hairline-web
+name: folio-weblog
 description: >-
   Build clean, interactive research blogs, academic project pages, and benchmark
   portals — plus high-taste editorial explainers, product launches, and data
@@ -10,7 +10,7 @@ description: >-
   or Apple-inspired / "果味" / editorial interactive webpage.
 ---
 
-# Hairline Web (`hairline-web`)
+# Folio Weblog (`folio-weblog`)
 
 Craft calm, authoritative, high-taste technical and editorial webpages inspired by Apple HIG restraint and modern frontier research publications (AccelerateMD, MIT HAN Lab PEAR, RSIBench, Infrathon, Efficient RSI).
 

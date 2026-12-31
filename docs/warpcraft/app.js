@@ -2,7 +2,7 @@
   'use strict';
 
   /* ========================================================================
-     1. Data Model (Illustrative benchmark dataset for hairline-web)
+     1. Data Model (Illustrative benchmark dataset for folio-weblog)
      ======================================================================== */
   const AGENTS = [
     {
@@ -116,7 +116,7 @@
     en: {
       nav_overview: 'Overview', nav_leaderboard: 'Leaderboard', nav_trajectories: 'Trajectories',
       nav_explainer: 'Explainer', nav_matrix: 'Matrix', nav_reproduce: 'Reproduce',
-      hero_eyebrow: 'TECHNICAL SHOWCASE · HAIRLINE-WEB SKILL DEMO',
+      hero_eyebrow: 'TECHNICAL SHOWCASE · FOLIO-WEBLOG SKILL DEMO',
       hero_question: 'Can autonomous coding agents saturate Blackwell Tensor Cores from scratch?',
       hero_dek: 'We benchmark six frontier coding agents on 16 real-world CUDA kernels under an 8-hour hardware-in-the-loop budget on a single RTX 5090 — measuring end-to-end speedup, Tensor Core MFU, and verification efficiency.',
       hero_authors: 'Systems & Kernel Optimization Group · Illustrative Benchmark Suite',
@@ -154,13 +154,13 @@
       sec5_title: 'Run the harness & cite',
       apx1_q: 'Appendix A · Hardware environment & clock locking protocol',
       apx2_q: 'Appendix B · Numerical verification & anti-cheating checks',
-      footer_note: 'Illustrative demo generated to test the <code>hairline-web</code> skill',
+      footer_note: 'Illustrative demo generated to test the <code>folio-weblog</code> skill',
       back_top: 'Back to top ↑'
     },
     zh: {
       nav_overview: '概览', nav_leaderboard: '总榜', nav_trajectories: '演化轨迹',
       nav_explainer: '原理交互', nav_matrix: '算子矩阵', nav_reproduce: '复现与引用',
-      hero_eyebrow: '技术报告示例 · HAIRLINE-WEB SKILL 实测',
+      hero_eyebrow: '技术报告示例 · FOLIO-WEBLOG SKILL 实测',
       hero_question: '自主编程智能体能否从零写满 Blackwell Tensor Core？',
       hero_dek: '我们在单张 RTX 5090 上对六大前沿 Coding Agent 开展 8 小时真实硬件闭环评测，覆盖 16 个生产级 CUDA 算子，系统度量端到端加速比、Tensor Core MFU 与验证闭环效率。',
       hero_authors: '系统与算子优化研究组 · 示例评测基准套件',
@@ -198,7 +198,7 @@
       sec5_title: '复现实验与引用',
       apx1_q: '附录 A · 硬件环境与锁频测试协议',
       apx2_q: '附录 B · 数值精度校验与防作弊机制',
-      footer_note: '用于实测 <code>hairline-web</code> skill 视觉与交互效果的示例页面',
+      footer_note: '用于实测 <code>folio-weblog</code> skill 视觉与交互效果的示例页面',
       back_top: '返回顶部 ↑'
     }
   };

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static craft & quality auditor for pages built with the hairline-web skill."""
+"""Static craft & quality auditor for pages built with the folio-weblog skill."""
 
 import os
 import re
@@ -113,7 +113,7 @@ def audit(html_path: Path):
     warns = sum(1 for s, _, _ in results if s == "WARN")
     passes = sum(1 for s, _, _ in results if s == "PASS")
 
-    print(f"hairline-web audit -> {html_path}")
+    print(f"folio-weblog audit -> {html_path}")
     print("=" * 68)
     for status, code, msg in results:
         icon = {"PASS": "[PASS]", "WARN": "[WARN]", "FAIL": "[FAIL]"}[status]
