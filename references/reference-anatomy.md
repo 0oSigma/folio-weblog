@@ -1,0 +1,18 @@
+# Anatomy of the Six Reference Sites
+
+Use this matrix to select the exact inspiration blend for a given user request.
+
+| Reference Site | Page Type | Surface & Palette | Typography Pairing | Signature Craft to Borrow |
+| :--- | :--- | :--- | :--- | :--- |
+| **AccelerateMD** (`0osigma.github.io/AccelerateMD`) | Flagship benchmark & trajectory report | Pure white `#fff` + cool mist `#f3f6f5` + forest green `#235d42` & steel `#3a6596` | `-apple-system` monumental H1 (`clamp(38px,11vw,116px)`, `-0.045em`) + `Iowan Old Style` / `Songti SC` serif question & prose | Monumental sans+serif hero, 3-col hairline KPI strip, bilingual CN/EN Apple segmented toggle, Retina canvas trajectory with clickable milestone pins & per-panel theme tints, `color-mix()` score bars, dark-forest terminal block |
+| **Efficient RSI** (`fishmingyu.github.io/blog/2026/efficient-rsi`) | Explorable technical essay | Crisp white `#fff` + `#f6f7f8` surface + teal `#0a6f63` (calibrated dark `#141518` + `#5cc7b5`) | `Hanken Grotesk` sans + `JetBrains Mono` | Zero-box borderless interactive SVG explainers (`.rsiv`), rounded pill steppers + live slider with mono `<output>`, 3px left-rail TL;DR callout, responsive labeled mobile tables |
+| **PEAR Blog** (`mit-han-lab.github.io/pear-blog`) | Flagship research release blog | Warm alabaster `#F4F5F2` + `#EBECE8` + warm amber `#EEBE43` / `#8F6B12` | `IBM Plex Sans` + geometric display H1 + `JetBrains Mono` | Frosted translucent sticky topbar (`rgba(244,245,242,.82) + blur(12px)`), `22px` rounded dark hero showcase stage with progress tabs, 3-column centered layout with `192px` sticky left TOC rail, **borderless `.duo`/`.trio` panels separated by `1px` vertical hairlines**, Apple segmented pill tabs, scroll-triggered bar/SVG choreography (`cubic-bezier(.2,.7,.2,1)`) |
+| **Infrathon Blog** (`infrathonx.github.io/blog.html`) | Long-form scholarly monograph | Pure white `#fff` + editorial rose `#f06595` / `#bd3566` + wash `#fdf3fc` | `Inter` bold headings + `Source Serif 4` / `Charter` body prose (`1.06rem / 1.75`) | Crisp `720px` single-column reading measure, dark pill resource links (`999px`), 7px left-bar tinted TL;DR box, italic key-finding pull quotes, clean publication tables, native `<dialog>` zoom lightbox, spotless `@media print` |
+| **Infrathon Home** (`infrathonx.github.io`) | Multi-view benchmark portal | Cool mist `#f6f7f9` + crisp white cards `#fff` + cobalt `#345cce` + subtle shadow `0 1px 2px / 0 4px 16px` | `DM Sans` + `Geist Mono` | Fixed `280px` left sidebar with scroll-spy outline (collapses to frosted topbar `<1100px`), announcement news pill, 4-col stat strip, horizontal finding summary cards, segmented leaderboard controls, expandable task-result rows with inline mini-charts |
+| **RSIBench** (`rsibench-infra.github.io`) | Clean leaderboard & workload explorer | Pure white `#fff` + slate `#242d36` + cobalt `#5579cc` + hairline `#e7e9ed` | `Inter` ultra-tight H1 (`letter-spacing: -5px`) + `Source Serif 4` H2 (`weight: 400`) | Frosted sticky header (`#ffffffed + blur(12px)`), uppercase spaced eyebrow + `6px` status dot, 4-col model cards with `2px` colored top bar, Apple segmented metric tabs, searchable heatmap score matrix, blurred-backdrop trace modal |
+
+## Combining Them Without Visual Clutter
+
+- **Pick 1 layout spine** (Centered Editorial w/ Left TOC *or* Fixed Sidebar Portal *or* Single-Column Essay).
+- **Pick 1 theme preset** (`paper-amber`, `studio-cobalt`, `editorial-teal`, or `scholar-rose`) — never mix amber, cobalt, teal, and rose accents in UI chrome on the same page.
+- **Keep data colors strictly inside visualizations & model badges** so the surrounding paper chrome remains serenely monochrome + 1 accent.

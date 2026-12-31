@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en" data-preset="paper-amber">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WarpCraft · Can Coding Agents Saturate Blackwell Tensor Cores?</title>
+  <meta name="description" content="Interactive benchmark showcase built with the hairline-web skill, evaluating autonomous CUDA kernel optimization across 16 production GPU workloads.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Sticky Frosted Top Navigation -->
+  <header class="ae-nav" id="top-nav">
+    <div class="ae-nav-in">
+      <a class="ae-brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none">
+            <rect x="2" y="2" width="16" height="16" rx="4.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M6 13.5L9.2 6.5L11.6 11.2L14 6.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>Warp<span class="brand-accent">Craft</span></span>
+        <span class="ae-version">v1.0</span>
+      </a>
+
+      <nav class="ae-nav-links" aria-label="Primary">
+        <a href="#tldr" data-i18n="nav_overview">Overview</a>
+        <a href="#leaderboard" data-i18n="nav_leaderboard">Leaderboard</a>
+        <a href="#trajectories" data-i18n="nav_trajectories">Trajectories</a>
+        <a href="#explainer" data-i18n="nav_explainer">Explainer</a>
+        <a href="#matrix" data-i18n="nav_matrix">Matrix</a>
+        <a href="#reproduce" data-i18n="nav_reproduce">Reproduce</a>
+      </nav>
+
+      <div class="ae-nav-actions">
+        <!-- Tactile 4-Preset Swatch Switcher (Apple finish-dot inspired) -->
+        <div class="preset-dots" role="group" aria-label="Editorial style preset">
+          <button type="button" class="preset-dot" data-preset-btn="paper-amber" aria-pressed="true" title="Paper Amber (PEAR)"></button>
+          <button type="button" class="preset-dot" data-preset-btn="studio-cobalt" aria-pressed="false" title="Studio Cobalt (RSIBench)"></button>
+          <button type="button" class="preset-dot" data-preset-btn="editorial-teal" aria-pressed="false" title="Editorial Teal (AccelerateMD)"></button>
+          <button type="button" class="preset-dot" data-preset-btn="scholar-rose" aria-pressed="false" title="Scholar Rose (Monograph)"></button>
+        </div>
+
+        <!-- Apple Segmented Language Switcher -->
+        <div class="ae-seg lang-seg" role="group" aria-label="Language">
+          <button type="button" aria-pressed="true" data-lang-btn="en">EN</button>
+          <button type="button" aria-pressed="false" data-lang-btn="zh">中文</button>
+        </div>
+
+        <!-- Light / Dark Theme Button -->
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle Light / Dark">
+          <svg class="ic-moon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4Z" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="ic-sun" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="10" cy="10" r="3.4"/>
+            <path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M15.3 4.7L14 6M6 14l-1.3 1.3" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Monumental Hero -->
+    <section class="ae-hero" id="top">
+      <div class="ae-eyebrow">
+        <span class="ae-dot" aria-hidden="true"></span>
+        <span data-i18n="hero_eyebrow">TECHNICAL SHOWCASE · HAIRLINE-WEB SKILL DEMO</span>
+      </div>
+
+      <h1 class="ae-hero-title">Warp<span>Craft</span></h1>
+
+      <p class="ae-hero-question" data-i18n="hero_question">
+        Can autonomous coding agents saturate Blackwell Tensor Cores from scratch?
+      </p>
+
+      <p class="ae-hero-dek" data-i18n="hero_dek">
+        We benchmark six frontier coding agents on 16 real-world CUDA kernels under an 8-hour hardware-in-the-loop budget on a single RTX 5090 — measuring end-to-end speedup, Tensor Core MFU, and verification efficiency.
+      </p>
+
+      <div class="hero-meta">
+        <span data-i18n="hero_authors">Systems &amp; Kernel Optimization Group · Illustrative Benchmark Suite</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="mono" data-i18n="hero_date">December 2026</span>
+      </div>
+
+      <div class="ae-hero-actions">
+        <a class="ae-btn ae-btn-primary" href="#leaderboard" data-i18n="cta_leaderboard">
+          Explore Leaderboard
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 8h9m0 0L8.8 4.3M12.5 8l-3.7 3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="ae-btn" href="#trajectories" data-i18n="cta_trajectories">Inspect Trajectories</a>
+        <a class="ae-btn" href="#explainer" data-i18n="cta_explainer">Roofline Lab</a>
+        <a class="ae-btn" href="#reproduce" data-i18n="cta_reproduce">Reproduce</a>
+      </div>
+
+      <!-- 4-Column Hairline KPI Strip -->
+      <dl class="ae-kpi-strip">
+        <div class="is-primary">
+          <dt data-i18n="kpi_speedup_label">Peak geo-mean speedup</dt>
+          <dd>3.48<span class="ae-unit">×</span></dd>
+        </div>
+        <div>
+          <dt data-i18n="kpi_mfu_label">Peak Tensor Core MFU</dt>
+          <dd>79.4<span class="ae-unit">%</span></dd>
+        </div>
+        <div>
+          <dt data-i18n="kpi_tasks_label">Verified CUDA workloads</dt>
+          <dd>16<span class="ae-unit"> / 16</span></dd>
+        </div>
+        <div>
+          <dt data-i18n="kpi_budget_label">Wall-clock budget per agent</dt>
+          <dd>8<span class="ae-unit">h · RTX 5090</span></dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- Dual-Measure Shell with Sticky Left TOC Rail -->
+    <div class="ae-shell">
+      <aside class="ae-toc" aria-label="Table of contents">
+        <p class="ae-toc-title" data-i18n="toc_title">Contents</p>
+        <ol>
+          <li><a href="#tldr" aria-current="true"><span>00</span><em data-i18n="toc_tldr">TL;DR</em></a></li>
+          <li><a href="#leaderboard"><span>01</span><em data-i18n="toc_leaderboard">Leaderboard</em></a></li>
+          <li><a href="#trajectories"><span>02</span><em data-i18n="toc_trajectories">Agent Trajectories</em></a></li>
+          <li><a href="#explainer"><span>03</span><em data-i18n="toc_explainer">Roofline &amp; Loop</em></a></li>
+          <li><a href="#matrix"><span>04</span><em data-i18n="toc_matrix">Workload Matrix</em></a></li>
+          <li><a href="#reproduce"><span>05</span><em data-i18n="toc_reproduce">Reproduce &amp; Cite</em></a></li>
+        </ol>
+      </aside>
+
+      <article class="ae-article">
+        <!-- Mobile Collapsible TOC -->
+        <details class="ae-toc-mobile">
+          <summary data-i18n="toc_title">Contents</summary>
+          <ol>
+            <li><a href="#tldr">00 · TL;DR</a></li>
+            <li><a href="#leaderboard">01 · Leaderboard</a></li>
+            <li><a href="#trajectories">02 · Agent Trajectories</a></li>
+            <li><a href="#explainer">03 · Roofline &amp; Loop</a></li>
+            <li><a href="#matrix">04 · Workload Matrix</a></li>
+            <li><a href="#reproduce">05 · Reproduce &amp; Cite</a></li>
+          </ol>
+        </details>
+
+        <!-- Chapter 00: TL;DR & Overview -->
+        <section class="ae-chapter ae-reveal" id="tldr">
+          <div class="ae-chapter-kicker">00 · EXECUTIVE SUMMARY</div>
+          <h2 data-i18n="sec0_title">Why autonomous kernel engineering is an infra stress test</h2>
+
+          <aside class="ae-tldr" aria-label="TL;DR">
+            <div class="tldr-label">TL;DR</div>
+            <p data-i18n="tldr_body">
+              <strong>Long-horizon coding agents already rival senior GPU engineers on isolated CUDA kernels — provided the verifier loop is fast and faithful.</strong> Across 16 held-out Blackwell workloads, the leading agent reaches a <strong>3.48×</strong> geometric-mean speedup (<strong>79.4%</strong> peak MFU) over PyTorch <code>torch.compile</code>, yet spends <strong>61%</strong> of its wall-clock budget waiting on compilation and profiling unless incremental verification is enabled.
+            </p>
+          </aside>
+
+          <div class="ae-prose serif-prose">
+            <p data-i18n="intro_p1">
+              Modern GPU optimization sits at the intersection of micro-architectural reasoning and relentless empirical search. Moving a fused attention or MoE dispatch kernel from 34% to 79% Tensor Core utilization requires coordinating register pressure, shared-memory bank conflicts, asynchronous TMA loads, and warp specialization — none of which can be verified from static source inspection alone.
+            </p>
+            <p data-i18n="intro_p2">
+              Unlike one-shot code generation benchmarks, <strong>WarpCraft</strong> gives each agent a clean sandbox container, an isolated RTX 5090, Nsight Compute counters, and a strict 8-hour wall-clock budget. Every submitted patch must pass randomized FP16/BF16 numerical tolerances before timing is recorded.
+            </p>
+          </div>
+
+          <!-- Hairline-divided 3-pillar strip (AccelerateMD + PEAR borderless aesthetic) -->
+          <ol class="pillar-grid">
+            <li>
+              <span class="pillar-num">01</span>
+              <h3 data-i18n="pillar1_t">Hardware-in-the-Loop</h3>
+              <p data-i18n="pillar1_d">Agents compile with <code>nvcc</code>, inspect SASS &amp; stall counters, and iterate autonomously on real Blackwell silicon.</p>
+            </li>
+            <li>
+              <span class="pillar-num">02</span>
+              <h3 data-i18n="pillar2_t">Strict Numerical Oracles</h3>
+              <p data-i18n="pillar2_d">Hidden adversarial shapes, non-aligned strides, and deterministic bit-budget checks block silent precision drift.</p>
+            </li>
+            <li>
+              <span class="pillar-num">03</span>
+              <h3 data-i18n="pillar3_t">8-Hour Open Horizon</h3>
+              <p data-i18n="pillar3_d">No hand-crafted search templates or prompt scaffolds — measuring genuine long-horizon systems reasoning.</p>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Chapter 01: Leaderboard -->
+        <section class="ae-chapter ae-reveal" id="leaderboard">
+          <div class="section-head">
+            <div>
+              <div class="ae-chapter-kicker">01 · BENCHMARK RESULTS</div>
+              <h2 data-i18n="sec1_title">Overall leaderboard</h2>
+              <p class="section-sub" data-i18n="sec1_sub">Geometric-mean performance across all 16 held-out RTX 5090 workloads. Switch metric views to inspect compute saturation and API efficiency.</p>
+            </div>
+
+            <!-- Apple Segmented Metric Switcher -->
+            <div class="ae-seg" role="tablist" aria-label="Leaderboard metric">
+              <button type="button" role="tab" aria-selected="true" data-lb-metric="speedup" data-i18n="tab_speedup">Speedup (×)</button>
+              <button type="button" role="tab" aria-selected="false" data-lb-metric="mfu" data-i18n="tab_mfu">Peak MFU (%)</button>
+              <button type="button" role="tab" aria-selected="false" data-lb-metric="efficiency" data-i18n="tab_efficiency">Gain / $10</button>
+            </div>
+          </div>
+
+          <!-- Horizontal Pure-CSS Score Bar Chart -->
+          <figure class="figure-clean">
+            <div class="score-meta-bar">
+              <span class="mono" id="lb-axis-label">Geometric-mean speedup over PyTorch Eager + torch.compile (higher is better)</span>
+              <span class="ref-key"><i aria-hidden="true"></i> <span id="lb-ref-label">Baseline (1.00×)</span></span>
+            </div>
+            <div class="score-chart-wrap" id="lb-bars-wrap">
+              <div class="score-ref-layer" aria-hidden="true">
+                <div class="score-ref-track">
+                  <div class="score-ref-line" id="lb-ref-line"></div>
+                </div>
+              </div>
+              <ol class="score-list" id="lb-bars"></ol>
+              <div class="score-axis-row" aria-hidden="true">
+                <div></div>
+                <div class="score-ticks" id="lb-ticks"></div>
+              </div>
+            </div>
+            <figcaption data-i18n="lb_caption">
+              <strong>Figure 1.</strong> All agents run identically packaged Docker environments with zero internet access and locked clocks (RTX 5090 · CUDA 13.1). Hover any bar for full pass-rate and token-cost breakdown.
+            </figcaption>
+          </figure>
+
+          <!-- 4-Column Model Cards (RSIBench inspired) -->
+          <div class="model-grid" id="model-cards"></div>
+        </section>
+
+        <!-- Chapter 02: Interactive 8-Hour Trajectories -->
+        <section class="ae-chapter ae-reveal" id="trajectories">
+          <div class="section-head">
+            <div>
+              <div class="ae-chapter-kicker">02 · LONG-HORIZON DYNAMICS</div>
+              <h2 data-i18n="sec2_title">How agents discover speedups over 8 hours</h2>
+              <p class="section-sub" data-i18n="sec2_sub">Toggle series to isolate agents, hover anywhere on the plot for synchronized timestamps, or click numbered pins to inspect breakthrough kernel commits.</p>
+            </div>
+            <button type="button" class="ae-btn btn-sm" id="zoom-traj-btn" data-i18n="btn_expand">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5L9 7M2.5 13.5L7 9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Expand View
+            </button>
+          </div>
+
+          <figure class="traj-shell">
+            <ul class="traj-legend" id="traj-legend" aria-label="Toggle agent series"></ul>
+
+            <div class="traj-plot" id="traj-plot">
+              <canvas id="traj-canvas" aria-label="8-hour optimization trajectory chart"></canvas>
+              <div class="traj-pins" id="traj-pins"></div>
+              <div class="traj-tooltip" id="traj-tooltip" hidden></div>
+            </div>
+
+            <!-- Milestone Detail Card (AccelerateMD inspired) -->
+            <div class="milestone-card" id="milestone-card">
+              <div class="milestone-top">
+                <div>
+                  <span class="milestone-badge" id="ms-badge">Milestone 1 / 5</span>
+                  <h4 id="ms-title">Vectorized global loads &amp; coalesced layout</h4>
+                </div>
+                <div class="milestone-nav">
+                  <button type="button" id="ms-prev" data-i18n="ms_prev">← Previous</button>
+                  <button type="button" id="ms-next" data-i18n="ms_next">Next →</button>
+                </div>
+              </div>
+              <p class="milestone-desc" id="ms-desc"></p>
+              <div class="milestone-metrics" id="ms-metrics"></div>
+            </div>
+
+            <figcaption data-i18n="traj_caption">
+              <strong>Figure 2.</strong> Best-so-far geometric-mean speedup on the 16-workload suite plotted against elapsed wall-clock hours. Dotted plateaus indicate extended compilation, profiler triage, or failed correctness regressions.
+            </figcaption>
+          </figure>
+        </section>
+
+        <!-- Chapter 03: Borderless Interactive Explorable Explainer -->
+        <section class="ae-chapter ae-reveal" id="explainer">
+          <div class="ae-chapter-kicker">03 · MECHANISTIC ANALYSIS</div>
+          <h2 data-i18n="sec3_title">Roofline climbing &amp; the speed of verification</h2>
+          <div class="ae-prose">
+            <p data-i18n="sec3_intro">
+              Two bottlenecks govern whether an autonomous agent breaks past the 2× plateau: physically migrating the kernel up the Blackwell roofline, and shrinking verifier latency so more hypotheses survive per GPU-hour. Step through the kernel stages or drag the verification latency slider below.
+            </p>
+          </div>
+
+          <!-- Interactive Pill Stepper + Inline Slider (Efficient RSI pattern) -->
+          <div class="explainer-controls">
+            <div class="pill-steps" id="roofline-steps" role="group" aria-label="Optimization stage">
+              <button type="button" class="pill-step is-active" data-stage="0" data-i18n="st_0">1. Unfused PyTorch</button>
+              <button type="button" class="pill-step" data-stage="1" data-i18n="st_1">2. Tiled SMEM</button>
+              <button type="button" class="pill-step" data-stage="2" data-i18n="st_2">3. Async TMA</button>
+              <button type="button" class="pill-step" data-stage="3" data-i18n="st_3">4. Warp-Specialized</button>
+            </div>
+            <label class="inline-slider">
+              <span data-i18n="slider_label">Verifier latency</span>
+              <input type="range" id="verif-slider" min="6" max="150" step="2" value="24">
+              <output id="verif-out" for="verif-slider">24s</output>
+            </label>
+          </div>
+
+          <!-- Borderless 2-Panel Figure (PEAR hairline split!) -->
+          <figure class="figure-clean">
+            <div class="ae-duo explainer-duo">
+              <div class="ae-panel">
+                <div class="panel-kicker" data-i18n="panel_a_k">Panel A · Blackwell Roofline</div>
+                <h4 class="panel-title" id="roof-panel-title" data-i18n="panel_a_t">Operating point climbs from memory-bound to Tensor Core ceiling</h4>
+                <svg id="roofline-svg" class="editorial-svg" viewBox="0 0 460 270" role="img" aria-label="Interactive GPU roofline model"></svg>
+                <p class="panel-caption" id="roof-caption"></p>
+              </div>
+
+              <div class="ae-panel">
+                <div class="panel-kicker" data-i18n="panel_b_k">Panel B · Verification Accounting</div>
+                <h4 class="panel-title" data-i18n="panel_b_t">Valid mutations discovered in an 8-hour window</h4>
+                <svg id="verif-svg" class="editorial-svg" viewBox="0 0 460 270" role="img" aria-label="Interactive verification throughput curve"></svg>
+                <p class="panel-caption" id="verif-caption"></p>
+              </div>
+            </div>
+          </figure>
+
+          <blockquote class="ae-finding">
+            <p data-i18n="finding_quote">
+              <strong>Key Finding — The loop runs at the speed of verification.</strong> Cutting per-candidate compile + check turnaround from 120s to 18s multiplies accepted kernel discoveries by <strong>4.6×</strong> without changing the underlying model weights.
+            </p>
+          </blockquote>
+        </section>
+
+        <!-- Chapter 04: Filterable Workload Matrix -->
+        <section class="ae-chapter ae-reveal" id="matrix">
+          <div class="section-head">
+            <div>
+              <div class="ae-chapter-kicker">04 · PER-WORKLOAD BREAKDOWN</div>
+              <h2 data-i18n="sec4_title">Workload score matrix</h2>
+              <p class="section-sub" data-i18n="sec4_sub">Click any workload row to open its kernel trace, roofline counters, and winning optimization diff.</p>
+            </div>
+          </div>
+
+          <div class="matrix-toolbar">
+            <div class="ae-seg" role="group" aria-label="Workload category" id="cat-filter">
+              <button type="button" aria-pressed="true" data-cat="all"><span data-i18n="cat_all">All</span> <span class="seg-n">16</span></button>
+              <button type="button" aria-pressed="false" data-cat="Attention">Attention <span class="seg-n">4</span></button>
+              <button type="button" aria-pressed="false" data-cat="GEMM / MoE">GEMM / MoE <span class="seg-n">4</span></button>
+              <button type="button" aria-pressed="false" data-cat="MD / Physics">MD / Physics <span class="seg-n">4</span></button>
+              <button type="button" aria-pressed="false" data-cat="Scan / Norms">Scan / Norms <span class="seg-n">4</span></button>
+            </div>
+
+            <label class="search-box">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <circle cx="7" cy="7" r="4.8"/><path d="M10.7 10.7 14 14" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="matrix-search" placeholder="Filter workloads..." aria-label="Filter workloads">
+            </label>
+          </div>
+
+          <div class="ae-table-scroll">
+            <table class="ae-table matrix-table">
+              <thead>
+                <tr>
+                  <th>Workload</th>
+                  <th>Category</th>
+                  <th>Claude Opus 4.6</th>
+                  <th>Gemini 3.1 Pro</th>
+                  <th>GPT-5.3 Codex</th>
+                  <th>DeepSeek-R2</th>
+                  <th>Qwen3-Coder</th>
+                </tr>
+              </thead>
+              <tbody id="matrix-body"></tbody>
+            </table>
+          </div>
+          <p class="table-footnote" id="matrix-count">Showing 16 of 16 workloads · Bold accented values denote per-workload best speedup over stock baseline.</p>
+        </section>
+
+        <!-- Chapter 05: Reproduce, Appendices & BibTeX -->
+        <section class="ae-chapter ae-reveal" id="reproduce">
+          <div class="ae-chapter-kicker">05 · REPRODUCIBILITY &amp; ARCHIVE</div>
+          <h2 data-i18n="sec5_title">Run the harness &amp; cite</h2>
+
+          <div class="cmd-block">
+            <div class="cmd-bar">
+              <span class="mono">bash · RTX 5090 Slurm Allocation</span>
+              <button type="button" class="copy-btn" data-copy-target="cmd-code">Copy</button>
+            </div>
+            <pre><code id="cmd-code">srun -p gpu --gres=gpu:rtx5090:1 --time=08:00:00 \
+  warpcraft-eval --suite blackwell-16 \
+  --agent claude-opus-4.6 \
+  --verify-mode incremental-ncu \
+  --out ./runs/opus_8h_trace.jsonl</code></pre>
+          </div>
+
+          <!-- PEAR-style borderless hairline <details> appendices -->
+          <div class="apx-list">
+            <details class="apx-item">
+              <summary data-i18n="apx1_q">Appendix A · Hardware environment &amp; clock locking protocol</summary>
+              <div class="apx-body">
+                All timings are measured on a single NVIDIA GeForce RTX 5090 (32 GB GDDR7, SM120, 1.79 TB/s HBM/GDDR7 peak bandwidth) with persistence mode enabled, thermal steady-state warmup (50 iterations), and L2 cache flush between measured CUDA events. Every agent executes inside an isolated cgroup without cross-run memory reuse.
+              </div>
+            </details>
+            <details class="apx-item">
+              <summary data-i18n="apx2_q">Appendix B · Numerical verification &amp; anti-cheating checks</summary>
+              <div class="apx-body">
+                Submitted kernels are linked against a fresh evaluation harness compiled in a read-only mount. Inputs are drawn from prime-stride shapes and adversarial distributions (subnormal floats, near-overflow logits, mixed sequence lengths). Solutions failing <code>atol=1e-3, rtol=1e-3</code> (FP16) or attempting runtime caching are rejected immediately.
+              </div>
+            </details>
+          </div>
+
+          <h3 class="sub-heading" id="cite">BibTeX</h3>
+          <div class="bib-card">
+            <button type="button" class="copy-btn bib-copy" data-copy-target="bib-code">Copy</button>
+            <pre><code id="bib-code">@article{warpcraft2026demo,
+  title   = {WarpCraft: Benchmarking Autonomous CUDA Kernel Optimization on Blackwell GPUs},
+  author  = {Systems and Kernel Optimization Group},
+  journal = {hairline-web Skill Showcase},
+  year    = {2026},
+  note    = {Illustrative interactive demo page}
+}</code></pre>
+          </div>
+
+          <h3 class="sub-heading">Design Inspiration References</h3>
+          <ol class="ref-list">
+            <li id="ref-1"><span class="ref-num">[1]</span> <span>AccelerateMD — <em>Can Coding Agents Speed Up Molecular Dynamics?</em> Monumental typography, bilingual segmented toggle, and interactive milestone trajectories.</span></li>
+            <li id="ref-2"><span class="ref-num">[2]</span> <span>MIT HAN Lab PEAR — <em>Training Reasoning Models in Simulation to Natively Use Real Robots.</em> Warm alabaster paper, frosted header, sticky left TOC rail, and borderless hairline multi-panel figures.</span></li>
+            <li id="ref-3"><span class="ref-num">[3]</span> <span>Efficient RSI — <em>Is infra ready for recursive self-improvement?</em> Borderless interactive SVG explainers, pill steppers, and live verification sliders.</span></li>
+            <li id="ref-4"><span class="ref-num">[4]</span> <span>RSIBench &amp; Infrathon — Clean benchmark leaderboards, 2px-accented model cards, searchable matrices, and frosted modal trace inspectors.</span></li>
+          </ol>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="ae-footer">
+    <div class="ae-footer-in">
+      <div class="footer-brand">
+        <strong>WarpCraft</strong>
+        <span>·</span>
+        <span data-i18n="footer_note">Illustrative demo generated to test the <code>hairline-web</code> skill</span>
+      </div>
+      <div class="footer-links">
+        <a href="#top" data-i18n="back_top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native <dialog> Modal for Workload Trace Inspector & Zoomed Chart -->
+  <dialog class="ae-dialog" id="trace-dialog" aria-labelledby="dlg-title">
+    <div class="dlg-head">
+      <div>
+        <div class="ae-chapter-kicker" id="dlg-kicker">WORKLOAD TRACE INSPECTOR</div>
+        <h3 id="dlg-title">FlashAttention-3 FP8 Decode</h3>
+        <p class="dlg-sub" id="dlg-sub"></p>
+      </div>
+      <button type="button" class="dlg-close" id="dlg-close" aria-label="Close modal">✕</button>
+    </div>
+    <div class="dlg-body" id="dlg-body"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
