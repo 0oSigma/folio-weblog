@@ -67,10 +67,9 @@ def audit(html_path: Path):
         check("PASS", "anti-slop-color", "No neon-purple/cyan AI-slop palette detected")
 
     backdrop_count = len(re.findall(r"(?<!-webkit-)backdrop-filter\s*:", css))
-    if 1 <= backdrop_count <= 5:
-        check("PASS", "frosted-restraint", f"Restrained frosted chrome usage ({backdrop_count} declarations)")
-    elif backdrop_count == 0:
-        check("WARN", "frosted-restraint", "No frosted sticky chrome (backdrop-filter) found")
+    if backdrop_count <= 5:
+        detail = f"Restrained frosted chrome usage ({backdrop_count} declarations)" if backdrop_count else "Zero backdrop-filter (clean flat editorial chrome)"
+        check("PASS", "frosted-restraint", detail)
     else:
         check("WARN", "frosted-restraint", f"Heavy backdrop-filter usage ({backdrop_count} declarations); keep strictly on chrome/overlays")
 

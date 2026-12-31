@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-preset="editorial-teal">
+<html lang="en" data-preset="tufte-ink">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BrewAtlas · The Physics of Extraction Yield &amp; Flavor Balance</title>
-  <meta name="description" content="Cross-domain interactive sensory monograph built with the folio-weblog skill, exploring pour-over extraction thermodynamics, SCA brewing control curves, and single-origin harvests.">
+  <title>Why a 2°C shift transforms a pour-over · BrewAtlas Monograph</title>
+  <meta name="description" content="Asymmetric Tufte monograph demo built with folio-weblog: interactive coffee extraction physics, brewing control curves, and regional harvest profiles.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
@@ -14,186 +14,143 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <!-- Frosted Sticky Navigation -->
-  <header class="ae-nav" id="top-nav">
-    <div class="ae-nav-in">
-      <a class="ae-brand" href="#top">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M4.5 6.5h9v5.2a4.5 4.5 0 0 1-9 0V6.5Z"/>
-            <path d="M13.5 8h1.5a2 2 0 0 1 0 4h-1.5M6.5 16.5h5" stroke-linecap="round"/>
-          </svg>
-        </span>
-        <span>Brew<span class="brand-accent">Atlas</span></span>
-        <span class="ae-version">Vol. IV</span>
-      </a>
-
-      <nav class="ae-nav-links" aria-label="Primary">
-        <a href="#thesis" data-i18n="nav_thesis">Thesis</a>
-        <a href="#control-chart" data-i18n="nav_lab">Extraction Lab</a>
-        <a href="#percolation" data-i18n="nav_curve">Pour Curve</a>
-        <a href="#origins" data-i18n="nav_origins">Origin Atlas</a>
-        <a href="#recipe" data-i18n="nav_recipe">Field Recipe</a>
-      </nav>
-
-      <div class="ae-nav-actions">
-        <div class="preset-dots" role="group" aria-label="Editorial style preset">
-          <button type="button" class="preset-dot" data-preset-btn="editorial-teal" aria-pressed="true" title="Editorial Teal"></button>
-          <button type="button" class="preset-dot" data-preset-btn="paper-amber" aria-pressed="false" title="Paper Amber"></button>
-          <button type="button" class="preset-dot" data-preset-btn="scholar-rose" aria-pressed="false" title="Scholar Rose"></button>
-          <button type="button" class="preset-dot" data-preset-btn="studio-cobalt" aria-pressed="false" title="Studio Cobalt"></button>
-        </div>
-
-        <div class="ae-seg lang-seg" role="group" aria-label="Language">
+  <!-- Quiet Minimal Hairline Journal Bar (Apple MLR / Thinking Machines restraint) -->
+  <header class="journal-bar" id="top-nav">
+    <div class="journal-bar-in">
+      <div class="journal-id">
+        <a class="back-hub" href="../">← folio-weblog</a>
+        <span class="sep" aria-hidden="true">/</span>
+        <span class="journal-name">BrewAtlas · Monograph IV</span>
+      </div>
+      <div class="journal-tools">
+        <div class="lang-inline" role="group" aria-label="Language">
           <button type="button" aria-pressed="true" data-lang-btn="en">EN</button>
+          <span aria-hidden="true">·</span>
           <button type="button" aria-pressed="false" data-lang-btn="zh">中文</button>
         </div>
-
         <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle Light / Dark">
-          <svg class="ic-moon" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4Z" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <svg class="ic-sun" viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6">
-            <circle cx="10" cy="10" r="3.4"/>
-            <path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M15.3 4.7L14 6M6 14l-1.3 1.3" stroke-linecap="round"/>
-          </svg>
+          <svg class="ic-moon" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.6 6.6 0 1 0 8.4 8.4Z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg class="ic-sun" viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M15.3 4.7L14 6M6 14l-1.3 1.3" stroke-linecap="round"/></svg>
         </button>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Editorial Monograph Hero -->
-    <section class="ae-hero" id="top">
-      <div class="ae-eyebrow">
-        <span class="ae-dot" aria-hidden="true"></span>
-        <span data-i18n="hero_eyebrow">SENSORY MONOGRAPH · CROSS-DOMAIN SKILL TEST</span>
+    <!-- Archetype 2: Asymmetric 12-Col Split Header (Zero centered splash, zero pill eyebrow!) -->
+    <header class="ae-split-hero" id="top">
+      <div class="split-rail">
+        <div class="rail-cat" data-i18n="hero_eyebrow">Sensory Physics · Monograph</div>
+        <div class="rail-date" data-i18n="hero_date">Winter Edition 2026</div>
+
+        <dl class="rail-specs">
+          <div><dt data-i18n="kpi_ey">Optimal Yield</dt><dd>18–22% EY</dd></div>
+          <div><dt data-i18n="kpi_tds">Filter Strength</dt><dd>1.36% TDS</dd></div>
+          <div><dt data-i18n="kpi_temp">Slurry Window</dt><dd>92°C · 1:16</dd></div>
+        </dl>
+
+        <nav class="rail-nav" aria-label="Jump to sections">
+          <a href="#thesis" data-i18n="nav_thesis">01 Extraction Thesis</a>
+          <a href="#control-chart" data-i18n="nav_lab">02 Extraction Lab</a>
+          <a href="#percolation" data-i18n="nav_curve">03 Pour-Over Curve</a>
+          <a href="#origins" data-i18n="nav_origins">04 Single-Origin Atlas</a>
+          <a href="#recipe" data-i18n="nav_recipe">05 Field Recipe</a>
+        </nav>
       </div>
 
-      <h1 class="ae-hero-title">Brew<span>Atlas</span></h1>
-
-      <p class="ae-hero-question" data-i18n="hero_question">
-        Why a 2°C shift transforms a pour-over from bright citrus into velvet caramel.
-      </p>
-
-      <p class="ae-hero-dek" data-i18n="hero_dek">
-        An interactive field guide to coffee extraction thermodynamics, particle-size distribution, and single-origin sensory clarity — mapping how water chemistry and percolation geometry shape every cup.
-      </p>
-
-      <div class="hero-meta">
-        <span data-i18n="hero_authors">Kyoto · Copenhagen Sensory Journal</span>
-        <span class="meta-sep" aria-hidden="true">·</span>
-        <span class="mono" data-i18n="hero_date">Winter Edition 2026</span>
+      <div class="ae-split-title">
+        <h1 data-i18n="hero_question">Why a 2°C shift transforms a pour-over from bright citrus into velvet caramel.</h1>
+        <p class="split-dek" data-i18n="hero_dek">
+          An interactive field monograph on coffee extraction thermodynamics, particle-size distribution, and single-origin sensory clarity — mapping how water chemistry and percolation geometry shape every cup.
+        </p>
+        <div class="split-byline">
+          <span data-i18n="hero_authors">Illustrative Sensory Monograph · Demo Edition</span>
+          <span aria-hidden="true">·</span>
+          <span>Archetype: <code>asymmetric-margin</code></span>
+        </div>
       </div>
+    </header>
 
-      <div class="ae-hero-actions">
-        <a class="ae-btn ae-btn-primary" href="#control-chart" data-i18n="cta_lab">
-          Open Extraction Lab
-          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3.5 8h9m0 0L8.8 4.3M12.5 8l-3.7 3.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="ae-btn" href="#percolation" data-i18n="cta_curve">Pour-Over Curve</a>
-        <a class="ae-btn" href="#origins" data-i18n="cta_origins">Origin Atlas</a>
-      </div>
-
-      <!-- 3-Column Hairline Spec Strip (AccelerateMD rhythm, culinary domain) -->
-      <dl class="ae-kpi-strip kpi-three">
-        <div class="is-primary">
-          <dt data-i18n="kpi_ey">Optimal extraction yield</dt>
-          <dd>19.8<span class="ae-unit">% EY</span></dd>
+    <!-- Tufte Monograph Canvas (Prose left + Right-hand Margin Sidenotes) -->
+    <div class="mono-wrap">
+      <!-- Section 01: Serif Prose + Right-Hand Tufte Sidenotes -->
+      <section class="mono-sec" id="thesis">
+        <div class="ae-tufte-row">
+          <div class="tufte-main">
+            <div class="sec-num">01 · SENSORY PHYSICS</div>
+            <h2 data-i18n="sec1_title">Brewing is selective dissolution, not brute strength</h2>
+          </div>
+          <div></div>
         </div>
-        <div>
-          <dt data-i18n="kpi_tds">Golden-cup filter strength</dt>
-          <dd>1.36<span class="ae-unit">% TDS</span></dd>
-        </div>
-        <div>
-          <dt data-i18n="kpi_temp">Sweet-spot slurry window</dt>
-          <dd>92<span class="ae-unit">°C · 1:16</span></dd>
-        </div>
-      </dl>
-    </section>
 
-    <!-- Dual-Measure Shell with Sticky Left TOC -->
-    <div class="ae-shell">
-      <aside class="ae-toc" aria-label="Table of contents">
-        <p class="ae-toc-title" data-i18n="toc_title">Chapters</p>
-        <ol>
-          <li><a href="#thesis" aria-current="true"><span>01</span><em data-i18n="toc_thesis">Extraction Thesis</em></a></li>
-          <li><a href="#control-chart"><span>02</span><em data-i18n="toc_lab">Brewing Control Lab</em></a></li>
-          <li><a href="#percolation"><span>03</span><em data-i18n="toc_curve">Percolation Dynamics</em></a></li>
-          <li><a href="#origins"><span>04</span><em data-i18n="toc_origins">Single-Origin Atlas</em></a></li>
-          <li><a href="#recipe"><span>05</span><em data-i18n="toc_recipe">Field Recipe &amp; Water</em></a></li>
-        </ol>
-      </aside>
-
-      <article class="ae-article">
-        <details class="ae-toc-mobile">
-          <summary data-i18n="toc_title">Chapters</summary>
-          <ol>
-            <li><a href="#thesis">01 · Extraction Thesis</a></li>
-            <li><a href="#control-chart">02 · Brewing Control Lab</a></li>
-            <li><a href="#percolation">03 · Percolation Dynamics</a></li>
-            <li><a href="#origins">04 · Single-Origin Atlas</a></li>
-            <li><a href="#recipe">05 · Field Recipe &amp; Water</a></li>
-          </ol>
-        </details>
-
-        <!-- Chapter 01: Editorial Thesis -->
-        <section class="ae-chapter ae-reveal" id="thesis">
-          <div class="ae-chapter-kicker">01 · SENSORY PHYSICS</div>
-          <h2 data-i18n="sec1_title">Brewing is selective dissolution, not brute strength</h2>
-
-          <aside class="ae-tldr" aria-label="Key takeaway">
-            <div class="tldr-label" data-i18n="note_kicker">EDITORIAL NOTE</div>
-            <p data-i18n="tldr_body">
-              <strong>Flavor balance is governed by two independent axes: how much of the bean dissolves (Extraction Yield) and how concentrated the liquid sits in the cup (TDS).</strong> Organic fruit acids dissolve in the first 35 seconds, caramelized sugars peak mid-brew, and astringent dry tannins arrive last — meaning temperature and grind size act as precision chemical filters.
-            </p>
-          </aside>
-
-          <div class="ae-prose serif-prose">
+        <div class="ae-tufte-row">
+          <div class="tufte-main serif-prose">
             <p data-i18n="intro_p1">
-              A roasted coffee bean is roughly 30% water-soluble by mass, yet extracting beyond 22% almost always pulls woody, dry polyphenols into the glass. Conversely, stopping below 18% leaves sugars trapped inside the cellulose matrix, yielding a thin, sharply sour cup regardless of how expensive the harvest was.
-            </p>
-            <p data-i18n="intro_p2">
-              In practice, a brewer steers three physical levers simultaneously: thermal energy (water temperature), exposed surface area (median particle micron size), and hydraulic contact time (pour cadence and bed geometry). The interactive lab below models how those levers move your brew across the SCA Golden Cup plane.
+              A roasted coffee bean is roughly 30% water-soluble by mass, yet <mark>extracting beyond 22% almost always pulls woody, dry polyphenols</mark> into the glass.<sup class="ae-sn-ref">1</sup> Conversely, stopping below 18% leaves sugars trapped inside the cellulose matrix, yielding a thin, sharply sour cup regardless of how expensive the harvest was.
             </p>
           </div>
+          <aside class="ae-sidenote">
+            <span class="ae-sn-num">1</span>
+            <span data-i18n="sn_1">Flavor balance lives on two independent axes: <strong>Extraction Yield (EY%)</strong> measures how much bean dissolved, while <strong>TDS%</strong> measures cup concentration.</span>
+          </aside>
+        </div>
 
-          <ol class="pillar-grid">
+        <div class="ae-tufte-row">
+          <div class="tufte-main serif-prose">
+            <p data-i18n="intro_p2">
+              In practice, a brewer steers three physical levers simultaneously: thermal energy (water temperature), exposed surface area (median particle micron size), and hydraulic contact time (pour cadence and bed geometry).<sup class="ae-sn-ref">2</sup> Organic fruit acids dissolve in the first 35 seconds, caramelized sugars peak mid-brew, and dry tannins arrive last.
+            </p>
+          </div>
+          <aside class="ae-sidenote">
+            <span class="ae-sn-num">2</span>
+            <span data-i18n="sn_2">Water alkalinity (KH) above 55 ppm silently neutralizes citric and malic acids, flattening bright East African lots regardless of roast quality.</span>
+          </aside>
+        </div>
+
+        <div class="tufte-wide">
+          <ol class="phase-strip">
             <li>
-              <span class="pillar-num">0–45s</span>
+              <span class="phase-time">0–45s</span>
               <h3 data-i18n="phase1_t">Bright Organic Acids</h3>
               <p data-i18n="phase1_d">Citric, malic, and phosphoric compounds dissolve almost instantly as CO₂ degasses during the bloom.</p>
             </li>
             <li>
-              <span class="pillar-num">45–135s</span>
+              <span class="phase-time">45–135s</span>
               <h3 data-i18n="phase2_t">Maillard Sweetness</h3>
               <p data-i18n="phase2_d">Sucrose derivatives, floral terpenes, and caramel aromatics build body and balanced syrupy roundness.</p>
             </li>
             <li>
-              <span class="pillar-num">135s+</span>
+              <span class="phase-time">135s+</span>
               <h3 data-i18n="phase3_t">Bitter Phenolics</h3>
               <p data-i18n="phase3_d">Heavy chlorogenic lactones and dry tannins emerge if fines stall drawdown or slurry runs too hot.</p>
             </li>
           </ol>
-        </section>
+        </div>
+      </section>
 
-        <!-- Chapter 02: Interactive SCA Brewing Control Chart + Live Sensory Profile -->
-        <section class="ae-chapter ae-reveal" id="control-chart">
-          <div class="ae-chapter-kicker">02 · INTERACTIVE EXTRACTION LAB</div>
-          <h2 data-i18n="sec2_title">Brewing control plane &amp; sensory balance</h2>
-          <div class="ae-prose">
-            <p data-i18n="sec2_intro">
-              Select a brewer geometry or adjust water temperature and grind fineness below. Watch the brew coordinate glide across the SCA control chart while the sensory balance bars recalculate in real time.
+      <!-- Section 02: Interactive Brewing Control Plane + Sensory Profile -->
+      <section class="mono-sec" id="control-chart">
+        <div class="ae-tufte-row">
+          <div class="tufte-main">
+            <div class="sec-num">02 · INTERACTIVE EXTRACTION LAB</div>
+            <h2 data-i18n="sec2_title">Brewing control plane &amp; sensory balance</h2>
+            <p class="sec-lead" data-i18n="sec2_intro">
+              Select a brewer geometry or adjust water temperature and grind fineness below. Watch the brew coordinate glide across the brewing control chart while the sensory balance bars recalculate in real time.
             </p>
           </div>
+          <aside class="ae-sidenote">
+            <span class="ae-sn-num">3</span>
+            <span data-i18n="sn_3">Try nudging water temperature from 91°C to 95°C or tightening grind below 560 µm to watch the dot cross the 22% over-extraction boundary.</span>
+          </aside>
+        </div>
 
-          <!-- Method Segmented Control + Dual Sliders -->
+        <div class="tufte-wide">
           <div class="lab-controls">
             <div class="ae-seg" role="tablist" aria-label="Brewing method" id="method-tabs">
-              <button type="button" role="tab" aria-selected="true" data-method="v60" data-i18n="m_v60">V60 Cone</button>
-              <button type="button" role="tab" aria-selected="false" data-method="kalita" data-i18n="m_kalita">Kalita Flat</button>
-              <button type="button" role="tab" aria-selected="false" data-method="aeropress" data-i18n="m_aero">AeroPress</button>
-              <button type="button" role="tab" aria-selected="false" data-method="clever" data-i18n="m_clever">Immersion</button>
+              <button type="button" role="tab" aria-selected="true" data-method="v60" data-i18n="m_v60">Conical Dripper</button>
+              <button type="button" role="tab" aria-selected="false" data-method="kalita" data-i18n="m_kalita">Flat-Bottom</button>
+              <button type="button" role="tab" aria-selected="false" data-method="aeropress" data-i18n="m_aero">Pressure Press</button>
+              <button type="button" role="tab" aria-selected="false" data-method="clever" data-i18n="m_clever">Full Immersion</button>
             </div>
 
             <div class="slider-pair">
@@ -210,43 +167,41 @@
             </div>
           </div>
 
-          <!-- Borderless Hairline-Divided Duo Panels -->
           <figure class="figure-clean">
             <div class="ae-duo">
               <div class="ae-panel">
-                <div class="panel-kicker" data-i18n="lab_a_k">Panel A · SCA Brewing Control Chart</div>
+                <div class="panel-kicker" data-i18n="lab_a_k">Panel A · Brewing Control Chart</div>
                 <h4 class="panel-title" data-i18n="lab_a_t">Extraction Yield (%) vs. Dissolved Solids (TDS %)</h4>
-                <svg id="sca-svg" class="editorial-svg" viewBox="0 0 460 280" role="img" aria-label="Interactive SCA Brewing Control Chart"></svg>
+                <svg id="sca-svg" class="editorial-svg" viewBox="0 0 460 280" role="img" aria-label="Interactive Brewing Control Chart"></svg>
                 <p class="panel-caption" id="sca-caption"></p>
               </div>
 
               <div class="ae-panel">
                 <div class="panel-kicker" data-i18n="lab_b_k">Panel B · Live Cup Profile</div>
                 <h4 class="panel-title" data-i18n="lab_b_t">Predicted sensory balance &amp; cup diagnosis</h4>
-                <div class="diagnosis-pill" id="cup-diagnosis">Balanced · Sweet &amp; Transparent</div>
+                <div class="diagnosis-pill" id="cup-diagnosis">Golden-Cup Window · Sweet &amp; Transparent</div>
                 <svg id="sensory-svg" class="editorial-svg" viewBox="0 0 460 232" role="img" aria-label="Live sensory attribute bars"></svg>
                 <p class="panel-caption" id="sensory-caption"></p>
               </div>
             </div>
           </figure>
+        </div>
+      </section>
 
-          <blockquote class="ae-finding">
-            <p data-i18n="finding_quote">
-              <strong>Sensory Insight — Clarity beats raw extraction.</strong> A flat-bottom dripper at 91°C and 660 µm trades 0.4% yield for noticeably lower fines migration, lifting perceived stone-fruit sweetness without dry aftertaste.
+      <!-- Section 03: Retina Canvas Pour-Over Trajectory -->
+      <section class="mono-sec" id="percolation">
+        <div class="ae-tufte-row">
+          <div class="tufte-main">
+            <div class="sec-num">03 · PERCOLATION DYNAMICS</div>
+            <h2 data-i18n="sec3_title">Instantaneous extraction across a 3-minute pour</h2>
+            <p class="sec-lead" data-i18n="sec3_sub">
+              Toggle pour techniques to compare cumulative extraction yield over 180 seconds, hover for synchronized timestamps, or click numbered pour milestones.
             </p>
-          </blockquote>
-        </section>
-
-        <!-- Chapter 03: Retina Canvas Pour-Over Trajectory -->
-        <section class="ae-chapter ae-reveal" id="percolation">
-          <div class="section-head">
-            <div>
-              <div class="ae-chapter-kicker">03 · PERCOLATION DYNAMICS</div>
-              <h2 data-i18n="sec3_title">Instantaneous extraction across a 3-minute pour</h2>
-              <p class="section-sub" data-i18n="sec3_sub">Toggle pour techniques to compare cumulative extraction yield over 180 seconds, hover for synchronized timestamps, or click numbered pour milestones.</p>
-            </div>
           </div>
+          <div></div>
+        </div>
 
+        <div class="tufte-wide">
           <figure class="traj-shell">
             <ul class="traj-legend" id="pour-legend" aria-label="Toggle pour recipes"></ul>
 
@@ -275,18 +230,23 @@
               <strong>Figure 2.</strong> Cumulative extraction yield (%) measured via inline refractometry for 15 g light-roast Washed Ethiopia brewed with 240 g soft mineral water (65 ppm GH, 25 ppm KH).
             </figcaption>
           </figure>
-        </section>
+        </div>
+      </section>
 
-        <!-- Chapter 04: Filterable Single-Origin Harvest Atlas -->
-        <section class="ae-chapter ae-reveal" id="origins">
-          <div class="section-head">
-            <div>
-              <div class="ae-chapter-kicker">04 · HARVEST ARCHIVE</div>
-              <h2 data-i18n="sec4_title">Single-origin harvest &amp; roast atlas</h2>
-              <p class="section-sub" data-i18n="sec4_sub">Filter by processing method or search tasting notes. Click any harvest row to inspect its bespoke brewing card.</p>
-            </div>
+      <!-- Section 04: Single-Origin Harvest Atlas -->
+      <section class="mono-sec" id="origins">
+        <div class="ae-tufte-row">
+          <div class="tufte-main">
+            <div class="sec-num">04 · HARVEST ARCHIVE</div>
+            <h2 data-i18n="sec4_title">Single-origin harvest &amp; roast atlas</h2>
+            <p class="sec-lead" data-i18n="sec4_sub">
+              Filter by processing method or search tasting notes. Click any harvest row to inspect its bespoke brewing card.
+            </p>
           </div>
+          <div></div>
+        </div>
 
+        <div class="tufte-wide">
           <div class="matrix-toolbar">
             <div class="ae-seg" role="group" aria-label="Processing method" id="proc-filter">
               <button type="button" aria-pressed="true" data-proc="all"><span data-i18n="cat_all">All</span> <span class="seg-n">8</span></button>
@@ -320,43 +280,37 @@
             </table>
           </div>
           <p class="table-footnote" id="origin-count"></p>
-        </section>
+        </div>
+      </section>
 
-        <!-- Chapter 05: Copyable Field Recipe & Water Notes -->
-        <section class="ae-chapter ae-reveal" id="recipe">
-          <div class="ae-chapter-kicker">05 · FIELD PROTOCOL</div>
-          <h2 data-i18n="sec5_title">Reference 15 g / 240 g pour-over card</h2>
+      <!-- Section 05: Copyable Field Recipe -->
+      <section class="mono-sec" id="recipe">
+        <div class="ae-tufte-row">
+          <div class="tufte-main">
+            <div class="sec-num">05 · FIELD PROTOCOL</div>
+            <h2 data-i18n="sec5_title">Reference 15 g / 240 g pour-over card</h2>
 
-          <div class="recipe-card">
-            <div class="recipe-bar">
-              <span class="mono" data-i18n="recipe_meta">V60 · 15g Coffee / 240g Water · 92°C · 640 µm</span>
-              <button type="button" class="copy-btn recipe-copy" data-copy-target="recipe-text" data-i18n="btn_copy">Copy Recipe</button>
-            </div>
-            <pre><code id="recipe-text">Dose:        15.0 g (Light-roast washed, medium-fine 640 µm)
+            <div class="recipe-card">
+              <div class="recipe-bar">
+                <span class="mono" data-i18n="recipe_meta">Conical Dripper · 15g Coffee / 240g Water · 92°C · 640 µm</span>
+                <button type="button" class="copy-btn recipe-copy" data-copy-target="recipe-text" data-i18n="btn_copy">Copy Recipe</button>
+              </div>
+              <pre><code id="recipe-text">Dose:        15.0 g (Light-roast washed, medium-fine 640 µm)
 Water:       240 g at 92°C (65 ppm GH · 25 ppm KH · pH 7.1)
 0:00 → 0:45  Bloom with 45 g water; gentle circular swirl
 0:45 → 1:15  Center-spiral pour to 145 g (+100 g steady flow)
 1:15 → 1:45  Slow concentric pour to 240 g (+95 g low agitation)
 1:45 → 2:50  Gentle final swirl; allow clean flat-bed drawdown
 Target Cup:  19.8% EY · 1.36% TDS · Jasmine, White Peach, Cane Sugar</code></pre>
+            </div>
           </div>
 
-          <div class="apx-list">
-            <details class="apx-item">
-              <summary data-i18n="note1_q">Field Note A · Why water alkalinity buffers acidity</summary>
-              <div class="apx-body" data-i18n="note1_a">
-                Bicarbonate alkalinity (KH) above 55 ppm neutralizes delicate malic and citric acids, flattening bright Kenyan or Ethiopian coffees into chalky sweetness. Keeping KH near 20–30 ppm while supplying magnesium ions (Mg²⁺) enhances aromatic fruit extraction cleanly.
-              </div>
-            </details>
-            <details class="apx-item">
-              <summary data-i18n="note2_q">Field Note B · Flat burrs vs. conical burrs in filter brewing</summary>
-              <div class="apx-body" data-i18n="note2_a">
-                Unimodal flat burrs tighten the particle-size distribution around 600–650 µm, allowing higher extraction yields (~21%) with crystal flavor separation. Conical burrs produce a mild bimodal fines tail that adds creamy body and tactile sweetness at slightly lower extraction yields.
-              </div>
-            </details>
-          </div>
-        </section>
-      </article>
+          <aside class="ae-sidenote">
+            <span class="ae-sn-num">4</span>
+            <span data-i18n="note2_a">Unimodal flat burrs tighten the particle-size distribution around 600–650 µm, allowing higher extraction yields (~21%) with crystal flavor separation.</span>
+          </aside>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -365,20 +319,19 @@ Target Cup:  19.8% EY · 1.36% TDS · Jasmine, White Peach, Cane Sugar</code></p
       <div class="footer-brand">
         <strong>BrewAtlas</strong>
         <span>·</span>
-        <span data-i18n="footer_note">Cross-domain monograph built with the <code>folio-weblog</code> skill</span>
+        <span data-i18n="footer_note">Cross-domain monograph built with <code>folio-weblog</code> (<code>asymmetric-margin</code> archetype)</span>
       </div>
       <div class="footer-links">
-        <a href="#top" data-i18n="back_top">Back to top ↑</a>
+        <a href="../">← All demos</a>
       </div>
     </div>
   </footer>
 
-  <!-- Native <dialog> Tasting Card Modal -->
   <dialog class="ae-dialog" id="lot-dialog" aria-labelledby="dlg-title">
     <div class="dlg-head">
       <div>
         <div class="ae-chapter-kicker" id="dlg-kicker">SINGLE-ORIGIN LOT</div>
-        <h3 id="dlg-title">Ethiopia · Worka Sakaro</h3>
+        <h3 id="dlg-title">Ethiopia · Highland Washed A</h3>
         <p class="dlg-sub" id="dlg-sub"></p>
       </div>
       <button type="button" class="dlg-close" id="dlg-close" aria-label="Close modal">✕</button>

@@ -4,9 +4,83 @@ Concrete HTML/CSS/JS patterns distilled from the reference pages. Combine only w
 
 ---
 
-## 1. Frosted Sticky Navigation Bar
+## 1. Archetype Hero Patterns (Pick ONE — Never Repeat the Same Hero!)
 
-Reveals its `1px` bottom hairline softly on scroll (PEAR + RSIBench pattern).
+### Variant A: Tinted Top Band + Left-Aligned Ledger + 16:9 Live Stage (`band-stage`, *Latent Space Programming*)
+No top navbar! A warm tinted full-width band holds a left-aligned condensed H1, a single round theme button, a hairline `dt/dd` metadata ledger, and a 16:9 dark interactive showcase stage directly underneath.
+
+```html
+<div class="ae-band" id="top">
+  <div class="ae-band-in">
+    <header class="ae-band-head">
+      <div>
+        <h1 class="ae-band-title">Steering Physical Solvers in Latent Space</h1>
+        <p class="ae-band-dek">Concise one-sentence thesis explaining the interactive stage below.</p>
+      </div>
+      <div class="ae-band-tools">
+        <button type="button" class="ae-circle-btn" id="theme-toggle" aria-label="Toggle theme">◐</button>
+      </div>
+      <dl class="ae-ledger">
+        <div><dt>Authors</dt><dd>Name A, Name B, Name C</dd></div>
+        <div><dt>Affiliation</dt><dd>Institute / Lab</dd></div>
+        <div><dt>Published</dt><dd><time datetime="2026-12">December 2026</time></dd></div>
+        <div><dt>Resources</dt><dd><a href="#code">Code</a> · <a href="#cite">BibTeX</a></dd></div>
+      </dl>
+    </header>
+
+    <div class="ae-stage-wrap">
+      <div class="ae-stage">
+        <canvas id="hero-stage-canvas"></canvas>
+        <div class="ae-stage-overlay">
+          <div><span class="ae-stage-tag">DEMO 01</span><strong class="ae-stage-title">Scenario Name</strong></div>
+          <span class="ae-stage-badge">Interactive Canvas</span>
+        </div>
+      </div>
+      <div class="ae-stage-bar">
+        <p class="ae-stage-note">Caption synced to active scenario.</p>
+        <div class="ae-stage-ctl"><!-- toggle pills + prev/next buttons --></div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+### Variant B: Asymmetric 12-Col Split Header + Right-Hand Tufte Sidenotes (`asymmetric-margin`, *Apple MLR / Thinking Machines / Distill*)
+Zero centered wordmark and zero KPI strip! Left 3 columns carry quiet category/date/links; right 9 columns carry a stately left-aligned serif (or sans) sentence title; body paragraphs pair with right-margin numbered sidenotes.
+
+```html
+<header class="ae-split-hero" id="top">
+  <div class="ae-split-meta">
+    <span class="ae-meta-cat">Sensory Physics · Vol. IV</span>
+    <span class="ae-meta-date">Winter 2026</span>
+    <nav class="ae-meta-links" aria-label="Sections">
+      <a href="#sec1">01 Thesis</a>
+      <a href="#sec2">02 Interactive Lab</a>
+    </nav>
+  </div>
+  <div class="ae-split-title">
+    <h1>Why a 2°C shift transforms a pour-over from bright citrus into velvet caramel.</h1>
+    <p class="ae-split-dek">Quiet editorial summary directly beneath a natural left-aligned serif title.</p>
+    <p class="ae-split-byline">Editorial Journal · 12 min interactive read</p>
+  </div>
+</header>
+
+<!-- Tufte Body Row with Right-Hand Margin Sidenote -->
+<div class="ae-tufte-grid">
+  <div class="ae-tufte-main">
+    <p>Prose paragraph referencing a nuance.<sup class="ae-sn-ref">1</sup></p>
+  </div>
+  <aside class="ae-sidenote">
+    <span class="ae-sn-num">1</span> Right-margin commentary aligned cleanly beside its paragraph; collapses neatly inline on screens below 1100px.
+  </aside>
+</div>
+```
+
+### Variant C: Quiet Left-Aligned Essay Header (`quiet-monograph`, *Efficient RSI / Infrathon Blog*)
+Zero hero spectacle — compact left-aligned title, muted subtitle, date, hairline rule, jumping straight into a TL;DR box and opening prose above the fold.
+
+### Variant D: Frosted Topbar + Monumental Centered Hero + Hairline KPI Strip (`monumental-benchmark`, *AccelerateMD / RSIBench*)
+Reserve this classic centered display treatment specifically for benchmarks and headline metric releases:
 
 ```html
 <header class="ae-nav" id="top-nav">
@@ -19,11 +93,8 @@ Reveals its `1px` bottom hairline softly on scroll (PEAR + RSIBench pattern).
     <nav class="ae-nav-links" aria-label="Primary">
       <a href="#overview">Overview</a>
       <a href="#results">Results</a>
-      <a href="#analysis">Analysis</a>
-      <a href="#cite">Cite</a>
     </nav>
     <div class="ae-nav-actions">
-      <!-- Optional Apple segmented toggle (e.g. EN / 中文) or theme button -->
       <div class="ae-seg" role="group" aria-label="Language">
         <button type="button" aria-pressed="true" data-lang="en">EN</button>
         <button type="button" aria-pressed="false" data-lang="zh">中文</button>
@@ -34,17 +105,9 @@ Reveals its `1px` bottom hairline softly on scroll (PEAR + RSIBench pattern).
 </header>
 ```
 
-```js
-// Subtle border reveal when scrolled past top
-const nav = document.getElementById('top-nav');
-window.addEventListener('scroll', () => {
-  nav.classList.toggle('is-scrolled', window.scrollY > 8);
-}, { passive: true });
-```
-
 ---
 
-## 2. Monumental Hero + Hairline KPI Strip
+## 2. Monumental Hero + Hairline KPI Strip (`monumental-benchmark`)
 
 Combines RSIBench's status eyebrow, AccelerateMD's giant tight-tracked sans H1 + editorial serif question, and a crisp hairline-bordered `<dl>` stat strip.
 
@@ -56,7 +119,7 @@ Combines RSIBench's status eyebrow, AccelerateMD's giant tight-tracked sans H1 +
   </div>
   <h1 class="ae-hero-title">Flash<span>Spec</span></h1>
   <p class="ae-hero-question">
-    Can autonomous agents saturate Blackwell Tensor Cores from scratch?
+    Can autonomous agents saturate modern Tensor Cores from scratch?
   </p>
   <p class="ae-hero-dek">
     We evaluate six frontier coding agents across 18 production CUDA workloads under an 8-hour wall-clock budget.
@@ -81,7 +144,7 @@ Combines RSIBench's status eyebrow, AccelerateMD's giant tight-tracked sans H1 +
     </div>
     <div>
       <dt>GPU budget per agent</dt>
-      <dd>8<span class="ae-unit">h · RTX 5090</span></dd>
+      <dd>8<span class="ae-unit">h · Single GPU</span></dd>
     </div>
   </dl>
 </section>

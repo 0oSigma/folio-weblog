@@ -1,7 +1,7 @@
 /* ==========================================================================
-   folio-weblog · Base Design System & Component Primitives
-   Switch presets via <html data-preset="paper-amber|studio-cobalt|editorial-teal|scholar-rose">
-   Switch dark mode via <html data-theme="dark">
+   folio-weblog · Base Design System & Multi-Archetype Primitives
+   Presets: sand-terracotta | tufte-ink | paper-amber | studio-cobalt | editorial-teal | scholar-rose
+   Dark mode: <html data-theme="dark">
    ========================================================================== */
 
 :root {
@@ -34,12 +34,21 @@
   --s-base: #8a94a0;
 
   /* Typography */
+  --font-display: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display",
+                  "PingFang SC", "Noto Sans SC", sans-serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "DM Sans",
                "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Segoe UI", sans-serif;
   --font-serif: "Source Serif 4", "Iowan Old Style", "Charter", "Songti SC",
                 "Noto Serif SC", Georgia, serif;
   --font-mono: "JetBrains Mono", "Geist Mono", "SF Mono", ui-monospace,
                SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Optional band & highlight tokens (used by band-stage & tufte-ink) */
+  --band: #f1eee6;
+  --band-rule: #d8d2c3;
+  --band-ink: #15161a;
+  --band-ink-2: #5e5c56;
+  --mark: rgba(255, 206, 82, 0.28);
 
   /* Geometry, Elevation & Motion */
   --radius-sm: 6px;
@@ -56,6 +65,43 @@
   --max-w: 1240px;
   --col-w: 760px;
   --gutter: clamp(18px, 3.6vw, 40px);
+}
+
+/* Preset: sand-terracotta (Latent Space Programming inspired) */
+:root[data-preset="sand-terracotta"] {
+  --bg: #fbfaf7;
+  --band: #f1eee6;
+  --band-rule: #d8d2c3;
+  --band-ink: #15161a;
+  --band-ink-2: #5e5c56;
+  --surface: #ffffff;
+  --surface-2: #f1efe9;
+  --surface-3: #e7e3d8;
+  --ink: #15161a;
+  --ink-2: #4a4d55;
+  --muted: #767982;
+  --line: #e2dfd7;
+  --line-2: #cfc9bc;
+  --accent: #9a4a0c;
+  --accent-ink: #873f08;
+  --accent-soft: rgba(154, 74, 12, 0.09);
+}
+
+/* Preset: tufte-ink (Thinking Machines / Apple MLR / Distill inspired) */
+:root[data-preset="tufte-ink"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f2;
+  --surface-3: #e9e9e5;
+  --ink: #181a1f;
+  --ink-2: #40444d;
+  --muted: #6f7580;
+  --line: #e5e6e8;
+  --line-2: #c8ccd2;
+  --accent: #0155bf;
+  --accent-ink: #0146a0;
+  --accent-soft: rgba(1, 85, 191, 0.07);
+  --mark: rgba(255, 206, 82, 0.28);
 }
 
 /* Preset: paper-amber (PEAR inspired) */
@@ -125,6 +171,18 @@
   --shadow-thumb: 0 1px 3px rgba(0, 0, 0, 0.4);
   --shadow-card: none;
   --shadow-pop: 0 14px 36px rgba(0, 0, 0, 0.55);
+}
+:root[data-preset="sand-terracotta"][data-theme="dark"] {
+  --bg: #0c0d10; --band: #0b0b0d; --band-rule: #2a2b31; --band-ink: #f6f3ec; --band-ink-2: #b4b1a9;
+  --surface: #131519; --surface-2: #191c22; --surface-3: #232730;
+  --ink: #f2efe8; --ink-2: #b9b6ae; --muted: #86847d; --line: #26282e; --line-2: #3a3d46;
+  --accent: #ffb846; --accent-ink: #ffc970; --accent-soft: rgba(255, 184, 70, 0.14);
+}
+:root[data-preset="tufte-ink"][data-theme="dark"] {
+  --bg: #111215; --surface: #181a1f; --surface-2: #21242b; --surface-3: #2b2f38;
+  --ink: #f0f1f4; --ink-2: #bac0ca; --muted: #8b929e; --line: #2a2d35; --line-2: #3f4450;
+  --accent: #5da4ff; --accent-ink: #82baff; --accent-soft: rgba(93, 164, 255, 0.13);
+  --mark: rgba(255, 206, 82, 0.18);
 }
 :root[data-preset="paper-amber"][data-theme="dark"] {
   --bg: #111316; --surface: #191c21; --surface-2: #22262d; --surface-3: #2b3039;
@@ -350,6 +408,64 @@ button, input { font: inherit; color: inherit; }
 .ae-table tbody tr:hover td { background: color-mix(in srgb, var(--surface-2) 60%, transparent); }
 .ae-table tr.is-ours td { background: var(--accent-soft); }
 .ae-table td.is-best { font-weight: 680; color: var(--accent-ink); }
+
+/* Archetype 1: Tinted Editorial Band + Metadata Ledger (band-stage) */
+.ae-band {
+  background: var(--band); color: var(--band-ink);
+  border-bottom: 1px solid var(--band-rule);
+  padding: 0 var(--gutter) 30px;
+}
+.ae-band-in { max-width: 1120px; margin: 0 auto; }
+.ae-band-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start; column-gap: 20px; padding: clamp(32px, 5vw, 52px) 0 22px;
+}
+.ae-band-title {
+  font: 700 clamp(2.1rem, 4.8vw, 3.6rem)/1.03 var(--font-display);
+  letter-spacing: -0.036em; color: var(--band-ink); max-width: 22ch;
+}
+.ae-band-dek {
+  margin: 12px 0 0; font-size: clamp(1rem, 1.4vw, 1.12rem); line-height: 1.5;
+  color: var(--band-ink-2); max-width: 58ch;
+}
+.ae-ledger {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between;
+  gap: 14px 28px; margin: 22px 0 0; padding-top: 16px; border-top: 1px solid var(--band-rule);
+}
+.ae-ledger dt {
+  font: 600 10.5px/1 var(--font-sans); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--band-ink-2); margin: 0 0 6px;
+}
+.ae-ledger dd { margin: 0; font-size: 14px; line-height: 1.45; color: var(--band-ink); }
+.ae-ledger a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+
+/* Archetype 2: Asymmetric 12-Col Split Header + Tufte Sidenotes */
+.ae-split-hero {
+  max-width: 1140px; margin: 0 auto;
+  padding: clamp(36px, 5.5vw, 68px) var(--gutter) clamp(28px, 4vw, 44px);
+  display: grid; grid-template-columns: minmax(190px, 240px) minmax(0, 1fr);
+  gap: 24px clamp(32px, 5vw, 72px); align-items: start;
+  border-bottom: 1px solid var(--line);
+}
+.ae-split-title h1 {
+  font: 400 clamp(2rem, 3.8vw, 3.15rem)/1.12 var(--font-serif);
+  letter-spacing: -0.022em; color: var(--ink); max-width: 24ch;
+}
+.ae-tufte-row {
+  display: grid; grid-template-columns: minmax(0, 680px) minmax(0, 250px);
+  column-gap: clamp(28px, 4vw, 56px); align-items: start;
+}
+.ae-sidenote {
+  font-size: 13px; line-height: 1.58; color: var(--muted);
+  padding-top: 4px; border-top: 1px solid var(--line);
+}
+.ae-sn-ref { font: 600 0.7em/0 var(--font-mono); color: var(--accent-ink); margin-left: 2px; }
+.ae-sn-num { font: 600 11px/1 var(--font-mono); color: var(--accent-ink); margin-right: 6px; }
+@media (max-width: 1080px) {
+  .ae-split-hero { grid-template-columns: minmax(0, 1fr); }
+  .ae-tufte-row { grid-template-columns: minmax(0, 1fr); row-gap: 12px; }
+  .ae-sidenote { border-top: 0; border-left: 2px solid var(--line-2); padding: 2px 0 2px 12px; max-width: 680px; }
+}
 
 /* Native Lightbox Dialog */
 .ae-dialog {

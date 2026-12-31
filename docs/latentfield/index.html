@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-preset="sand-terracotta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Steering Physical Solvers in Latent Space</title>
+  <meta name="description" content="Band-stage research blog demo built with folio-weblog: interactive latent-space steering of frozen physical wave and fluid neural solvers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#article-start">Skip to article</a>
+
+  <main>
+    <!-- Archetype 1: Full-Width Warm Sand Top Band (No top navbar!) -->
+    <div class="ae-band" id="top">
+      <div class="ae-band-in">
+        <header class="ae-band-head">
+          <div>
+            <h1 class="ae-band-title" data-i18n="title">Steering Physical Solvers in Latent Space</h1>
+            <p class="ae-band-dek" data-i18n="dek">
+              Frozen neural PDE surrogates can be programmed directly in latent space to focus waves, suppress vortex shedding, and reroute thermal plumes — with zero weight updates.
+            </p>
+          </div>
+          <div class="band-tools">
+            <div class="band-lang" role="group" aria-label="Language">
+              <button type="button" aria-pressed="true" data-lang-btn="en">EN</button>
+              <button type="button" aria-pressed="false" data-lang-btn="zh">中文</button>
+            </div>
+            <button type="button" class="circle-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Toggle Light / Dark">
+              <svg class="ic-moon" viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M13.6 10.2A6 6 0 0 1 5.8 2.4a.5.5 0 0 0-.66-.6 6.6 6.6 0 1 0 9.06 9.06.5.5 0 0 0-.6-.66z"/></svg>
+              <svg class="ic-sun" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="3" fill="currentColor" stroke="none"/><path d="M8 1.3v1.6M8 13.1v1.6M1.3 8h1.6M13.1 8h1.6M3.3 3.3l1.1 1.1M11.6 11.6l1.1 1.1M3.3 12.7l1.1-1.1M11.6 4.4l1.1-1.1"/></svg>
+            </button>
+          </div>
+
+          <dl class="ae-ledger">
+            <div><dt data-i18n="m_authors_k">Project</dt><dd data-i18n="m_authors_v">LatentField · Synthetic Demo</dd></div>
+            <div><dt data-i18n="m_affil_k">Domain</dt><dd data-i18n="m_affil_v">Neural PDE Control · Illustrative Data</dd></div>
+            <div><dt data-i18n="m_pub_k">Published</dt><dd><time datetime="2026-12" data-i18n="m_pub_v">December 2026</time></dd></div>
+            <div><dt data-i18n="m_res_k">Archetype</dt><dd><a href="../">folio-weblog</a> · <code>band-stage</code></dd></div>
+          </dl>
+        </header>
+
+        <!-- 16:9 Live Interactive Dark Showcase Stage -->
+        <div class="stage-box" id="live-stage">
+          <div class="hc-stage" id="hc-stage" role="region" aria-label="Interactive latent steering physics simulation">
+            <canvas id="sim-canvas"></canvas>
+            <div class="hc-top">
+              <div class="hc-head">
+                <span class="hc-tag" id="stage-tag">DEMO 01 · ACOUSTIC WAVEFIELD</span>
+                <strong class="hc-title" id="stage-title">Focus scattered waves onto a sub-wavelength target</strong>
+              </div>
+              <div class="hc-badges">
+                <span class="hc-pill-badge" id="stage-badge">Frozen FNO-3D · 0 Grad Steps</span>
+              </div>
+            </div>
+            <div class="hc-bottom-readout" id="stage-readout">
+              <span>Energy on target: <strong id="rd-metric">91.4%</strong></span>
+              <span>Boundary violation: <strong id="rd-err">0.012</strong></span>
+            </div>
+          </div>
+
+          <!-- Stage Control Bar -->
+          <div class="hc-bar">
+            <p class="hc-note" id="stage-note"></p>
+            <div class="hc-ctl">
+              <button type="button" class="steer-toggle" id="steer-toggle" aria-pressed="true">
+                <span data-i18n="btn_steer">Latent steering</span>
+              </button>
+              <button type="button" class="stage-btn" id="play-toggle" aria-pressed="false" data-i18n="btn_pause">Pause</button>
+              <div class="hc-nav">
+                <button type="button" id="scene-prev" aria-label="Previous demo">←</button>
+                <span id="scene-counter">1 / 3</span>
+                <button type="button" id="scene-next" aria-label="Next demo">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Below the Band: Collapsible Left TOC + 720px Prose / 1040px Breakout Figures -->
+    <div class="lsp-shell" id="article-start">
+      <aside class="lsp-side" aria-label="Table of contents">
+        <button type="button" class="toc-toggle-btn" id="toc-toggle" aria-expanded="true">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2.5 4h11M2.5 8h8M2.5 12h11" stroke-linecap="round"/></svg>
+          <span data-i18n="toc_btn">Contents</span>
+        </button>
+        <nav class="lsp-toc" aria-label="Sections">
+          <ol>
+            <li><a href="#why" aria-current="true" data-i18n="toc_1">Why latent steering</a></li>
+            <li><a href="#method" data-i18n="toc_2">Zero-shot latent operators</a></li>
+            <li><a href="#strength" data-i18n="toc_3">Steering strength &amp; stability</a></li>
+            <li><a href="#results" data-i18n="toc_4">Cross-domain benchmarks</a></li>
+            <li><a href="#cite" data-i18n="toc_5">Citation</a></li>
+          </ol>
+        </nav>
+      </aside>
+
+      <article class="lsp-body">
+        <!-- Section 1 -->
+        <section class="lsp-sec" id="why">
+          <div class="col flow">
+            <div class="kicker">01 · MOTIVATION</div>
+            <h2 data-i18n="s1_h">Programming physics without retraining the solver</h2>
+            <p data-i18n="s1_p1">
+              Neural surrogate solvers can roll out 2D and 3D fluid, wave, and thermal PDEs orders of magnitude faster than classical finite-element methods. Yet whenever a downstream engineer introduces a new objective — focusing an acoustic pulse around a scatterer, suppressing vortex shedding behind a strut, or shielding a thermal core — standard practice falls back on slow adjoint optimization or task-specific fine-tuning.
+            </p>
+            <p data-i18n="s1_p2">
+              We observe that a pretrained spectral neural operator already organizes physical modes cleanly inside its intermediate latent channels. By composing lightweight, interpretable latent-space interventions generated on the fly, we steer a <strong>completely frozen</strong> surrogate toward novel boundary objectives in milliseconds.
+            </p>
+          </div>
+        </section>
+
+        <!-- Section 2: 3-Step Visual Pipeline Breakout (.wide = 1040px) -->
+        <section class="lsp-sec" id="method">
+          <div class="col flow">
+            <div class="kicker">02 · MECHANISM</div>
+            <h2 data-i18n="s2_h">Three steps from task spec to latent program</h2>
+            <p data-i18n="s2_p1">
+              Rather than backpropagating through 80 unrolled time steps, a small controller inspects the probe spectrum of the frozen encoder and emits a sparse spectral mask plus phase-shift operator applied once per rollout step.
+            </p>
+          </div>
+
+          <div class="wide">
+            <ol class="pipe-grid">
+              <li>
+                <span class="pipe-step">STEP 01</span>
+                <h3 data-i18n="p1_t">Encode Physical Field</h3>
+                <p data-i18n="p1_d">Project initial grid state u₀ into Fourier latent modes z₀ via the frozen surrogate encoder.</p>
+                <code>z_0 = E_frozen(u_0)  # [C=64, k_x, k_y]</code>
+              </li>
+              <li>
+                <span class="pipe-step">STEP 02</span>
+                <h3 data-i18n="p2_t">Synthesize Latent Program</h3>
+                <p data-i18n="p2_d">Emit low-rank phase &amp; damping operators targeting high-energy unstable modes while preserving mass conservation.</p>
+                <code>z'_t = z_t + α · P_divfree(M(z_t, goal))</code>
+              </li>
+              <li>
+                <span class="pipe-step">STEP 03</span>
+                <h3 data-i18n="p3_t">Roll Out &amp; Verify Conservation</h3>
+                <p data-i18n="p3_d">Decode controlled trajectories at 140 fps and verify PDE residual norms against ground-truth conservation laws.</p>
+                <code>||∇·u_t||₂ &lt; 1.4e-2  ·  7.2 ms / step</code>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- Section 3: Interactive Steering Strength Explorer (.wide) -->
+        <section class="lsp-sec" id="strength">
+          <div class="col flow">
+            <div class="kicker">03 · SENSITIVITY</div>
+            <h2 data-i18n="s3_h">Balancing objective accuracy against physical fidelity</h2>
+            <p data-i18n="s3_p1">
+              Every latent intervention trades off control authority against staying on the learned physical manifold. Drag the steering gain slider below to observe how target accuracy rises steeply up to <code>α = 0.65</code> before off-manifold artifacts trigger PDE residual growth.
+            </p>
+          </div>
+
+          <div class="wide">
+            <div class="explorer-bar">
+              <div class="ae-seg" role="tablist" aria-label="Physics domain" id="domain-tabs">
+                <button type="button" role="tab" aria-selected="true" data-dom="acoustic" data-i18n="d_ac">Acoustic Lens</button>
+                <button type="button" role="tab" aria-selected="false" data-dom="vortex" data-i18n="d_vx">Vortex Wake</button>
+                <button type="button" role="tab" aria-selected="false" data-dom="thermal" data-i18n="d_th">Thermal Plume</button>
+              </div>
+              <label class="gain-ctl">
+                <span data-i18n="lbl_gain">Steering gain α</span>
+                <input type="range" id="alpha-slider" min="0" max="100" step="5" value="65">
+                <output id="alpha-out" for="alpha-slider">0.65</output>
+              </label>
+            </div>
+
+            <div class="ae-duo wide-duo">
+              <div class="ae-panel">
+                <div class="panel-k" data-i18n="pa_k">Panel A · Objective vs. PDE Residual</div>
+                <h3 class="panel-h" data-i18n="pa_h">Sweet spot peaks cleanly before manifold drift</h3>
+                <svg id="tradeoff-svg" class="ed-svg" viewBox="0 0 460 265" role="img" aria-label="Steering gain tradeoff chart"></svg>
+                <p class="panel-cap" id="tradeoff-cap"></p>
+              </div>
+              <div class="ae-panel">
+                <div class="panel-k" data-i18n="pb_k">Panel B · Rollout Trajectory Stability</div>
+                <h3 class="panel-h" data-i18n="pb_h">Energy error across 100 unrolled time steps</h3>
+                <svg id="rollout-svg" class="ed-svg" viewBox="0 0 460 265" role="img" aria-label="Rollout stability over 100 steps"></svg>
+                <p class="panel-cap" id="rollout-cap"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 4: Quantitative Benchmark Table -->
+        <section class="lsp-sec" id="results">
+          <div class="col flow">
+            <div class="kicker">04 · EVALUATION</div>
+            <h2 data-i18n="s4_h">Comparison against adjoint optimization and fine-tuning</h2>
+            <p data-i18n="s4_p1">
+              Across four PDE control benchmarks, latent-space steering matches 96% of full adjoint optimization accuracy while running <strong>190× faster</strong> at inference time and preserving zero-shot transfer to unseen obstacle geometries.
+            </p>
+          </div>
+
+          <div class="wide">
+            <div class="ae-table-scroll">
+              <table class="ae-table">
+                <thead>
+                  <tr>
+                    <th>Method</th>
+                    <th>Acoustic Focus (%)</th>
+                    <th>Drag Reduction (%)</th>
+                    <th>Thermal Shield (%)</th>
+                    <th>PDE Residual ↓</th>
+                    <th>Solve Time ↓</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Unsteered Frozen Surrogate</td>
+                    <td>24.1</td>
+                    <td>0.0</td>
+                    <td>31.4</td>
+                    <td>0.008</td>
+                    <td>0.09 s</td>
+                  </tr>
+                  <tr>
+                    <td>Task-Specific Fine-Tuning (LoRA)</td>
+                    <td>86.3</td>
+                    <td>34.2</td>
+                    <td>84.9</td>
+                    <td>0.021</td>
+                    <td>18 min</td>
+                  </tr>
+                  <tr>
+                    <td>Classical Adjoint Solver (FEM)</td>
+                    <td class="is-best">94.8</td>
+                    <td class="is-best">43.1</td>
+                    <td>91.0</td>
+                    <td class="is-best">0.004</td>
+                    <td>26.4 s</td>
+                  </tr>
+                  <tr class="is-ours">
+                    <td><strong>Latent Program Steering (Ours)</strong></td>
+                    <td>91.4</td>
+                    <td>41.6</td>
+                    <td class="is-best">93.2</td>
+                    <td>0.012</td>
+                    <td class="is-best">0.14 s</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="tbl-note" data-i18n="tbl_note">Table 1. Illustrative benchmark metrics evaluated over 64 held-out boundary configurations per PDE family on a single desktop GPU.</p>
+          </div>
+        </section>
+
+        <!-- Section 5: Citation -->
+        <section class="lsp-sec" id="cite">
+          <div class="col flow">
+            <div class="kicker">05 · CITATION</div>
+            <h2 data-i18n="s5_h">Cite this work</h2>
+            <div class="bib-box">
+              <button type="button" class="bib-copy-btn" id="copy-bib">Copy</button>
+              <pre><code id="bib-code">@misc{latentfield2026demo,
+  title = {Steering Physical Solvers in Latent Space},
+  note  = {Illustrative synthetic demo built with folio-weblog (band-stage)},
+  year  = {2026}
+}</code></pre>
+            </div>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="lsp-foot">
+    <div class="lsp-foot-in">
+      <span><strong>Steering Physical Solvers in Latent Space</strong> · Demo of <code>folio-weblog</code> (<code>band-stage</code> archetype)</span>
+      <a href="../">← All demos</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

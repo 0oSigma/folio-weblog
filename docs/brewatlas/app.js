@@ -5,10 +5,10 @@
      1. Domain Data: Coffee Extraction Physics & Single-Origin Harvest Atlas
      ======================================================================== */
   const METHODS = {
-    v60:       { nameEn: 'V60 Cone',       nameZh: 'V60 锥形手冲', ratio: 16.0, eyShift: 0.0,  clarityBias: +8, bodyBias: -5 },
-    kalita:    { nameEn: 'Kalita Flat',    nameZh: 'Kalita 平底蛋糕杯', ratio: 15.8, eyShift: +0.5, clarityBias: +3, bodyBias: +4 },
-    aeropress: { nameEn: 'AeroPress',      nameZh: '爱乐压',       ratio: 14.5, eyShift: -0.3, clarityBias: -2, bodyBias: +9 },
-    clever:    { nameEn: 'Immersion',      nameZh: '聪明杯浸泡',    ratio: 15.2, eyShift: +0.7, clarityBias: -4, bodyBias: +11 }
+    v60:       { nameEn: 'Conical Dripper', nameZh: '锥形手冲滤杯', ratio: 16.0, eyShift: 0.0,  clarityBias: +8, bodyBias: -5 },
+    kalita:    { nameEn: 'Flat-Bottom',     nameZh: '平底滤杯',    ratio: 15.8, eyShift: +0.5, clarityBias: +3, bodyBias: +4 },
+    aeropress: { nameEn: 'Pressure Press',  nameZh: '压力滤压器',   ratio: 14.5, eyShift: -0.3, clarityBias: -2, bodyBias: +9 },
+    clever:    { nameEn: 'Full Immersion',  nameZh: '全浸泡滤杯',   ratio: 15.2, eyShift: +0.7, clarityBias: -4, bodyBias: +11 }
   };
 
   const POUR_RECIPES = [
@@ -17,7 +17,7 @@
       trace: [[0,0],[15,4.2],[45,8.6],[75,13.4],[105,16.6],[135,18.7],[160,19.6],[180,19.9]]
     },
     {
-      id: 'fourSix', nameEn: '4:6 Kasuya Sweet', nameZh: '4:6 甜感分段', colorVar: '--s4', finalEY: 20.6, finalTDS: 1.41,
+      id: 'fourSix', nameEn: '4:6 Sweet Split', nameZh: '4:6 甜感分段', colorVar: '--s4', finalEY: 20.6, finalTDS: 1.41,
       trace: [[0,0],[20,3.8],[45,7.9],[85,12.8],[120,16.8],[150,19.3],[175,20.4],[180,20.6]]
     },
     {
@@ -63,76 +63,76 @@
 
   const ORIGINS = [
     {
-      lot: 'Ethiopia · Worka Sakaro', lotZh: '埃塞俄比亚 · 沃卡萨卡罗',
-      region: 'Gedeb, Yirgacheffe', varietal: 'Heirloom (74110)', proc: 'Washed',
+      lot: 'Ethiopia · Highland Washed A', lotZh: '埃塞俄比亚 · 高地水洗批次 A',
+      region: 'Southern Highlands', varietal: 'Heirloom Landrace', proc: 'Washed',
       elev: '2,120 m', temp: '93°C', ratio: '1:16.5', score: 91.5,
       notesEn: 'White jasmine, bergamot zest, poached white peach, silky oolong finish',
       notesZh: '白茉莉花香、佛手柑皮、白桃果肉、乌龙茶般顺滑尾韵',
       tags: ['Jasmine', 'Bergamot', 'White Peach', 'Tea-like'],
-      recipe: 'V60 · 15g / 248g · 93°C · 620 µm · 2:45 drawdown'
+      recipe: 'Conical Dripper · 15g / 248g · 93°C · 620 µm · 2:45 drawdown'
     },
     {
-      lot: 'Panama · Boquete Esmeralda', lotZh: '巴拿马 · 波奎特翡翠庄园',
-      region: 'Volcán Barú', varietal: 'Gesha', proc: 'Washed',
+      lot: 'Central America · High-Altitude Gesha', lotZh: '中美洲 · 高海拔瑰夏微批次',
+      region: 'Volcanic Ridge', varietal: 'Gesha', proc: 'Washed',
       elev: '1,820 m', temp: '92°C', ratio: '1:16.8', score: 93.2,
       notesEn: 'Orange blossom, honeysuckle nectar, Meyer lemon, crystalline sweetness',
       notesZh: '橙花、金银花蜜、梅尔柠檬、水晶般澄澈的甜感',
       tags: ['Orange Blossom', 'Honeysuckle', 'Crystalline'],
-      recipe: 'V60 · 15g / 252g · 92°C · 650 µm · 2:40 drawdown'
+      recipe: 'Conical Dripper · 15g / 252g · 92°C · 650 µm · 2:40 drawdown'
     },
     {
-      lot: 'Kenya · Nyeri Karimikui AA', lotZh: '肯尼亚 · 涅里卡里米奎 AA',
-      region: 'Kirinyaga Slopes', varietal: 'SL28 · SL34', proc: 'Washed',
+      lot: 'East Africa · Central Highland AA', lotZh: '东非 · 中部高地 AA 水洗',
+      region: 'Central Slopes', varietal: 'SL28 · SL34', proc: 'Washed',
       elev: '1,900 m', temp: '94°C', ratio: '1:16.0', score: 90.8,
       notesEn: 'Blackcurrant jam, pink grapefruit, hibiscus, electric malic sparkle',
       notesZh: '黑醋栗果酱、红西柚、洛神花、明亮饱满的苹果酸质',
       tags: ['Blackcurrant', 'Grapefruit', 'Hibiscus'],
-      recipe: 'Kalita 185 · 15g / 240g · 94°C · 660 µm · 2:55 drawdown'
+      recipe: 'Flat-Bottom · 15g / 240g · 94°C · 660 µm · 2:55 drawdown'
     },
     {
-      lot: 'Ethiopia · Guji Uraga', lotZh: '埃塞俄比亚 · 古吉乌拉嘎',
-      region: 'Highland Guji', varietal: '74112 Landrace', proc: 'Natural',
+      lot: 'Ethiopia · Highland Natural B', lotZh: '埃塞俄比亚 · 高地日晒批次 B',
+      region: 'Eastern Highlands', varietal: 'Landrace', proc: 'Natural',
       elev: '2,240 m', temp: '90°C', ratio: '1:15.8', score: 90.4,
       notesEn: 'Wild strawberry compote, cacao nib, ripe mango, velvety cream body',
       notesZh: '野草莓果酱、可可碎、成熟芒果、丝绒奶油醇厚度',
       tags: ['Wild Strawberry', 'Mango', 'Velvet Body'],
-      recipe: 'V60 · 15g / 237g · 90°C · 680 µm · 2:35 drawdown'
+      recipe: 'Conical Dripper · 15g / 237g · 90°C · 680 µm · 2:35 drawdown'
     },
     {
-      lot: 'Costa Rica · Tarrazú La Minita', lotZh: '哥斯达黎加 · 塔拉珠拉米尼塔',
-      region: 'San Marcos', varietal: 'Red Catuai', proc: 'Honey',
+      lot: 'Central America · Highland Honey', lotZh: '中美洲 · 高地蜜处理',
+      region: 'Mountain Valley', varietal: 'Red Catuai', proc: 'Honey',
       elev: '1,750 m', temp: '91°C', ratio: '1:15.5', score: 89.2,
       notesEn: 'Golden apricot, toasted almond, raw cane syrup, balanced round finish',
       notesZh: '金杏、烘烤杏仁、甘蔗糖浆、圆润均衡的焦糖余韵',
       tags: ['Apricot', 'Cane Syrup', 'Almond'],
-      recipe: 'Kalita 185 · 15g / 232g · 91°C · 640 µm · 2:50 drawdown'
+      recipe: 'Flat-Bottom · 15g / 232g · 91°C · 640 µm · 2:50 drawdown'
     },
     {
-      lot: 'Colombia · Huila El Paraíso', lotZh: '哥伦比亚 · 慧兰天堂庄园',
-      region: 'Piendamó, Cauca', varietal: 'Pink Bourbon', proc: 'Anaerobic',
+      lot: 'Andes · Pink Bourbon Lot', lotZh: '安第斯山脉 · 粉波旁厌氧批次',
+      region: 'Andean Slopes', varietal: 'Pink Bourbon', proc: 'Anaerobic',
       elev: '1,930 m', temp: '88°C', ratio: '1:16.2', score: 91.0,
       notesEn: 'Lychee, rosewater, passionfruit curd, silky sparkling acidity',
       notesZh: '荔枝、玫瑰花露、百香果凝乳、轻盈起泡感酸甜',
       tags: ['Lychee', 'Rosewater', 'Passionfruit'],
-      recipe: 'V60 · 15g / 243g · 88°C · 710 µm · 2:25 drawdown'
+      recipe: 'Conical Dripper · 15g / 243g · 88°C · 710 µm · 2:25 drawdown'
     },
     {
-      lot: 'El Salvador · Santa Ana Pacamara', lotZh: '萨尔瓦多 · 圣安娜帕卡玛拉',
-      region: 'Ilamatepec Volcano', varietal: 'Pacamara', proc: 'Honey',
+      lot: 'Central Highland · Pacamara Honey', lotZh: '中部高地 · 帕卡玛拉蜜处理',
+      region: 'Volcanic Slope', varietal: 'Pacamara', proc: 'Honey',
       elev: '1,680 m', temp: '91°C', ratio: '1:15.6', score: 89.6,
       notesEn: 'Yellow plum, hazelnut praline, honeyed chamomile, syrupy mouthfeel',
       notesZh: '黄李、榛果帕林糖、蜂蜜洋甘菊、糖浆般饱满口感',
       tags: ['Yellow Plum', 'Praline', 'Syrupy'],
-      recipe: 'AeroPress · 15g / 234g · 91°C · 600 µm · 2:10 press'
+      recipe: 'Pressure Press · 15g / 234g · 91°C · 600 µm · 2:10 press'
     },
     {
-      lot: 'Yemen · Haraz Al-Hayma', lotZh: '也门 · 哈拉兹高地',
-      region: 'Western Highlands', varietal: 'Yemenia', proc: 'Natural',
+      lot: 'Arabian Highland · Natural Lot', lotZh: '阿拉伯半岛高地 · 日晒批次',
+      region: 'Western Highlands', varietal: 'Heritage Arabica', proc: 'Natural',
       elev: '2,310 m', temp: '90°C', ratio: '1:15.5', score: 92.1,
       notesEn: 'Dried fig, cardamom spice, dark cherry, lingering bittersweet cocoa',
       notesZh: '无花果干、小豆蔻香料、黑樱桃、悠长微苦黑巧余韵',
       tags: ['Dried Fig', 'Cardamom', 'Dark Cherry'],
-      recipe: 'Immersion · 15g / 232g · 90°C · 670 µm · 3:00 steep'
+      recipe: 'Full Immersion · 15g / 232g · 90°C · 670 µm · 3:00 steep'
     }
   ];
 
@@ -141,29 +141,32 @@
      ======================================================================== */
   const I18N = {
     en: {
-      nav_thesis: 'Thesis', nav_lab: 'Extraction Lab', nav_curve: 'Pour Curve',
-      nav_origins: 'Origin Atlas', nav_recipe: 'Field Recipe',
-      hero_eyebrow: 'SENSORY MONOGRAPH · CROSS-DOMAIN SKILL TEST',
+      nav_thesis: '01 Extraction Thesis', nav_lab: '02 Extraction Lab', nav_curve: '03 Pour-Over Curve',
+      nav_origins: '04 Single-Origin Atlas', nav_recipe: '05 Field Recipe',
+      hero_eyebrow: 'SENSORY PHYSICS · MONOGRAPH',
       hero_question: 'Why a 2°C shift transforms a pour-over from bright citrus into velvet caramel.',
-      hero_dek: 'An interactive field guide to coffee extraction thermodynamics, particle-size distribution, and single-origin sensory clarity — mapping how water chemistry and percolation geometry shape every cup.',
-      hero_authors: 'Kyoto · Copenhagen Sensory Journal', hero_date: 'Winter Edition 2026',
+      hero_dek: 'An interactive field monograph on coffee extraction thermodynamics, particle-size distribution, and single-origin sensory clarity — mapping how water chemistry and percolation geometry shape every cup.',
+      hero_authors: 'Illustrative Sensory Monograph · Demo Edition', hero_date: 'Winter Edition 2026',
       cta_lab: 'Open Extraction Lab', cta_curve: 'Pour-Over Curve', cta_origins: 'Origin Atlas',
-      kpi_ey: 'Optimal extraction yield', kpi_tds: 'Golden-cup filter strength', kpi_temp: 'Sweet-spot slurry window',
+      kpi_ey: 'Optimal Yield', kpi_tds: 'Filter Strength', kpi_temp: 'Slurry Window',
       toc_title: 'Chapters', toc_thesis: 'Extraction Thesis', toc_lab: 'Brewing Control Lab',
       toc_curve: 'Percolation Dynamics', toc_origins: 'Single-Origin Atlas', toc_recipe: 'Field Recipe & Water',
       sec1_title: 'Brewing is selective dissolution, not brute strength',
       note_kicker: 'EDITORIAL NOTE',
       tldr_body: '<strong>Flavor balance is governed by two independent axes: how much of the bean dissolves (Extraction Yield) and how concentrated the liquid sits in the cup (TDS).</strong> Organic fruit acids dissolve in the first 35 seconds, caramelized sugars peak mid-brew, and astringent dry tannins arrive last — meaning temperature and grind size act as precision chemical filters.',
-      intro_p1: 'A roasted coffee bean is roughly 30% water-soluble by mass, yet extracting beyond 22% almost always pulls woody, dry polyphenols into the glass. Conversely, stopping below 18% leaves sugars trapped inside the cellulose matrix, yielding a thin, sharply sour cup regardless of how expensive the harvest was.',
-      intro_p2: 'In practice, a brewer steers three physical levers simultaneously: thermal energy (water temperature), exposed surface area (median particle micron size), and hydraulic contact time (pour cadence and bed geometry). The interactive lab below models how those levers move your brew across the SCA Golden Cup plane.',
+      intro_p1: 'A roasted coffee bean is roughly 30% water-soluble by mass, yet <mark>extracting beyond 22% almost always pulls woody, dry polyphenols</mark> into the glass.<sup class="ae-sn-ref">1</sup> Conversely, stopping below 18% leaves sugars trapped inside the cellulose matrix, yielding a thin, sharply sour cup regardless of how expensive the harvest was.',
+      intro_p2: 'In practice, a brewer steers three physical levers simultaneously: thermal energy (water temperature), exposed surface area (median particle micron size), and hydraulic contact time (pour cadence and bed geometry).<sup class="ae-sn-ref">2</sup> Organic fruit acids dissolve in the first 35 seconds, caramelized sugars peak mid-brew, and dry tannins arrive last.',
+      sn_1: 'Flavor balance lives on two independent axes: <strong>Extraction Yield (EY%)</strong> measures how much bean dissolved, while <strong>TDS%</strong> measures cup concentration.',
+      sn_2: 'Water alkalinity (KH) above 55 ppm silently neutralizes citric and malic acids, flattening bright East African lots regardless of roast quality.',
+      sn_3: 'Try nudging water temperature from 91°C to 95°C or tightening grind below 560 µm to watch the dot cross the 22% over-extraction boundary.',
       phase1_t: 'Bright Organic Acids', phase1_d: 'Citric, malic, and phosphoric compounds dissolve almost instantly as CO₂ degasses during the bloom.',
       phase2_t: 'Maillard Sweetness', phase2_d: 'Sucrose derivatives, floral terpenes, and caramel aromatics build body and balanced syrupy roundness.',
       phase3_t: 'Bitter Phenolics', phase3_d: 'Heavy chlorogenic lactones and dry tannins emerge if fines stall drawdown or slurry runs too hot.',
       sec2_title: 'Brewing control plane & sensory balance',
-      sec2_intro: 'Select a brewer geometry or adjust water temperature and grind fineness below. Watch the brew coordinate glide across the SCA control chart while the sensory balance bars recalculate in real time.',
-      m_v60: 'V60 Cone', m_kalita: 'Kalita Flat', m_aero: 'AeroPress', m_clever: 'Immersion',
+      sec2_intro: 'Select a brewer geometry or adjust water temperature and grind fineness below. Watch the brew coordinate glide across the brewing control chart while the sensory balance bars recalculate in real time.',
+      m_v60: 'Conical Dripper', m_kalita: 'Flat-Bottom', m_aero: 'Pressure Press', m_clever: 'Full Immersion',
       lbl_temp: 'Water temp', lbl_grind: 'Grind size',
-      lab_a_k: 'Panel A · SCA Brewing Control Chart', lab_a_t: 'Extraction Yield (%) vs. Dissolved Solids (TDS %)',
+      lab_a_k: 'Panel A · Brewing Control Chart', lab_a_t: 'Extraction Yield (%) vs. Dissolved Solids (TDS %)',
       lab_b_k: 'Panel B · Live Cup Profile', lab_b_t: 'Predicted sensory balance & cup diagnosis',
       finding_quote: '<strong>Sensory Insight — Clarity beats raw extraction.</strong> A flat-bottom dripper at 91°C and 660 µm trades 0.4% yield for noticeably lower fines migration, lifting perceived stone-fruit sweetness without dry aftertaste.',
       sec3_title: 'Instantaneous extraction across a 3-minute pour',
@@ -176,7 +179,7 @@
       search_ph: 'Search origin or note...',
       th_lot: 'Harvest Lot', th_proc: 'Process', th_elev: 'Elevation', th_temp: 'Target Temp', th_ratio: 'Ratio', th_clarity: 'Cup Score',
       sec5_title: 'Reference 15 g / 240 g pour-over card',
-      recipe_meta: 'V60 · 15g Coffee / 240g Water · 92°C · 640 µm',
+      recipe_meta: 'Conical Dripper · 15g Coffee / 240g Water · 92°C · 640 µm',
       btn_copy: 'Copy Recipe',
       note1_q: 'Field Note A · Why water alkalinity buffers acidity',
       note1_a: 'Bicarbonate alkalinity (KH) above 55 ppm neutralizes delicate malic and citric acids, flattening bright Kenyan or Ethiopian coffees into chalky sweetness. Keeping KH near 20–30 ppm while supplying magnesium ions (Mg²⁺) enhances aromatic fruit extraction cleanly.',
@@ -186,29 +189,32 @@
       back_top: 'Back to top ↑'
     },
     zh: {
-      nav_thesis: '萃取原理', nav_lab: '控制图实验', nav_curve: '注水曲线',
-      nav_origins: '产区风味谱', nav_recipe: '标准冲煮卡',
-      hero_eyebrow: '感官风味专刊 · 跨领域 SKILL 适用性测试',
+      nav_thesis: '01 萃取原理', nav_lab: '02 控制图实验', nav_curve: '03 注水曲线',
+      nav_origins: '04 产区风味谱', nav_recipe: '05 标准冲煮卡',
+      hero_eyebrow: '感官物理学 · 专刊',
       hero_question: '为什么仅仅 2°C 水温差，就让手冲从明亮柑橘滑向丝绒焦糖？',
-      hero_dek: '一部关于手冲咖啡萃取热力学、研磨粒径分布与单一产区风味通透度的交互式指南——直观呈现水温、研磨度与滤杯几何如何共同雕刻每一杯风味。',
-      hero_authors: '京都 · 哥本哈根感官风味志', hero_date: '2026 冬季特刊',
+      hero_dek: '一部关于手冲咖啡萃取热力学、研磨粒径分布与单一产区风味通透度的交互式专刊——直观呈现水温、研磨度与滤杯几何如何共同雕刻每一杯风味。',
+      hero_authors: '感官萃取示例专刊 · 演示版', hero_date: '2026 冬季刊',
       cta_lab: '进入萃取实验室', cta_curve: '观察注水动力学', cta_origins: '浏览产区图谱',
-      kpi_ey: '黄金萃取率区间', kpi_tds: '滤泡理想浓度', kpi_temp: '甜感粉水窗口',
+      kpi_ey: '黄金萃取率', kpi_tds: '滤泡浓度', kpi_temp: '粉水窗口',
       toc_title: '章节导航', toc_thesis: '萃取物理学', toc_lab: '金杯控制图实验',
       toc_curve: '3 分钟渗透曲线', toc_origins: '单一产区风味谱', toc_recipe: '标准冲煮卡与水质',
       sec1_title: '冲煮的本质是选择性溶解，而非盲目拉高浓度',
       note_kicker: '卷首提要',
       tldr_body: '<strong>风味平衡由两条独立坐标轴共同决定：咖啡粉溶解了多少（萃取率 EY%）与杯中液体有多浓（TDS%）。</strong>明亮果酸在前 35 秒迅速溶出，焦糖甜感在中段达到峰值，涩感单宁则在尾段浮现——水温与研磨度正是控制化学风味边界的精密旋钮。',
-      intro_p1: '一颗烘焙完成的咖啡豆中约有 30% 为水溶性物质，但萃取率一旦超过 22%，木质与干涩的多酚类化合物几乎必然进入杯中；反之若低于 18%，大量甜感糖类仍被锁在纤维素基质内，无论豆种多么昂贵，入口都只剩尖锐单薄的酸味。',
-      intro_p2: '日常冲煮中，咖啡师实质上在协同调节三根物理杠杆：热能（水温）、比表面积（中位研磨粒径）与水力接触时间（注水节奏与滤杯几何）。下方交互实验室将实时演算这些变量如何驱动你的咖啡落点。',
+      intro_p1: '一颗烘焙完成的咖啡豆中约有 30% 为水溶性物质，但<mark>萃取率一旦超过 22%，木质与干涩的多酚类化合物几乎必然进入杯中</mark>。<sup class="ae-sn-ref">1</sup>反之若低于 18%，大量甜感糖类仍被锁在纤维素基质内，无论豆种多么昂贵，入口都只剩尖锐单薄的酸味。',
+      intro_p2: '日常冲煮中，咖啡师实质上在协同调节三根物理杠杆：热能（水温）、比表面积（中位研磨粒径）与水力接触时间（注水节奏与滤杯几何）。<sup class="ae-sn-ref">2</sup>有机果酸在前 35 秒率先溶出，焦糖甜感在中段达到峰值，干涩单宁则出现在尾段。',
+      sn_1: '风味平衡由两条独立坐标轴决定：<strong>萃取率（EY%）</strong>度量溶解了多少物质，<strong>TDS%</strong> 度量杯中浓度。',
+      sn_2: '水质碱度（KH）超过 55 ppm 时会静默中和柠檬酸与苹果酸，令明亮的东非豆失去果香活力。',
+      sn_3: '试试将水温拉高至 95°C 或将研磨缩紧至 560 µm 以下，观察红点越过 22% 过萃边界。',
       phase1_t: '明亮有机果酸', phase1_d: '柠檬酸、苹果酸与磷酸类物质在闷蒸排气瞬间极速溶解，奠定杯中活力。',
       phase2_t: '梅纳甜感峰值', phase2_d: '蔗糖衍生物、花香萜烯与焦糖芳香在中段释放，塑造圆润饱满的糖浆体感。',
       phase3_t: '尾段苦涩酚类', phase3_d: '若细粉堵塞滤纸导致滴滤过慢或水温过高，绿原酸内酯与干涩单宁将迅速拉低干净度。',
       sec2_title: '金杯控制平面与实时感官平衡',
-      sec2_intro: '切换不同滤杯器型，或拖动水温与研磨粒径滑块，观察萃取坐标在 SCA 金杯平面上的平滑迁移，同时实时预览五维感官风味变化。',
-      m_v60: 'V60 锥形', m_kalita: 'Kalita 平底', m_aero: '爱乐压', m_clever: '聪明杯浸泡',
+      sec2_intro: '切换不同滤杯器型，或拖动水温与研磨粒径滑块，观察萃取坐标在金杯控制平面上的平滑迁移，同时实时预览五维感官风味变化。',
+      m_v60: '锥形滤杯', m_kalita: '平底滤杯', m_aero: '压力萃取', m_clever: '全浸泡滤杯',
       lbl_temp: '注水水温', lbl_grind: '研磨粒径',
-      lab_a_k: '图 A · SCA 黄金杯控制图', lab_a_t: '萃取率 EY (%) 与总溶解固体 TDS (%) 关系平面',
+      lab_a_k: '图 A · 黄金杯控制图', lab_a_t: '萃取率 EY (%) 与总溶解固体 TDS (%) 关系平面',
       lab_b_k: '图 B · 实时杯测画像', lab_b_t: '预测感官五维平衡与杯型诊断',
       finding_quote: '<strong>感官洞察 — 通透度胜过盲目高萃。</strong>91°C 搭配 660 µm 的平底滤杯虽牺牲 0.4% 萃取率，却显著压低细粉迁移，令核果甜感更干净、收口无涩感。',
       sec3_title: '3 分钟注水过程中的瞬时萃取演化',
@@ -221,7 +227,7 @@
       search_ph: '搜索产区或风味词…',
       th_lot: '产区微批次', th_proc: '处理法', th_elev: '海拔', th_temp: '建议水温', th_ratio: '粉水比', th_clarity: '杯测评分',
       sec5_title: '标准 15 g / 240 g 手冲参考卡',
-      recipe_meta: 'V60 · 15g 豆 / 240g 水 · 92°C · 640 µm',
+      recipe_meta: '锥形滤杯 · 15g 豆 / 240g 水 · 92°C · 640 µm',
       btn_copy: '复制配方',
       note1_q: '手记 A · 为什么水质碱度会悄悄抹平果酸？',
       note1_a: '碳酸氢盐碱度（KH）超过 55 ppm 时会大量中和精致的苹果酸与柠檬酸，让明亮的肯尼亚或埃塞俄比亚变得发闷寡淡。将 KH 维持在 20–30 ppm 并保留适量镁离子（Mg²⁺），能最大化析出果香与清晰甜感。',
@@ -326,7 +332,7 @@
   }));
 
   /* ========================================================================
-     6. Chapter 02: Interactive SCA Brewing Control Plane + Sensory Profile
+     6. Chapter 02: Interactive Brewing Control Plane + Sensory Profile
      ======================================================================== */
   function computeBrew() {
     const m = METHODS[state.method];
@@ -362,8 +368,8 @@
       diagEn = 'Ideal Yield · Delicate & Tea-Like';
       diagZh = '萃取均衡 · 清雅茶感、轻盈通透';
     } else {
-      diagEn = 'SCA Golden Cup · Sweet & Transparent';
-      diagZh = 'SCA 黄金杯区间 · 甜感均衡且通透';
+      diagEn = 'Golden-Cup Window · Sweet & Transparent';
+      diagZh = '黄金杯区间 · 甜感均衡且通透';
     }
 
     return { ey, tds, m, acidity, sweetness, clarity, body, finish, diagEn, diagZh };
@@ -381,7 +387,7 @@
     const accSoft = cssVar('--accent-soft');
     const bg = cssVar('--bg');
 
-    // Panel A: SCA Control Chart (X: EY 14..26%, Y: TDS 0.90..1.80%)
+    // Panel A: Brewing Control Chart (X: EY 14..26%, Y: TDS 0.90..1.80%)
     const svgA = document.getElementById('sca-svg');
     const W = 460, H = 280, pad = { l: 46, r: 22, t: 20, b: 36 };
     const mapX = (ey) => pad.l + ((ey - 14) / (26 - 14)) * (W - pad.l - pad.r);
@@ -427,9 +433,9 @@
       <!-- Iso-ratio diagonals -->
       ${ratioLines}
 
-      <!-- SCA Ideal Golden Cup Zone -->
+      <!-- Ideal Golden Cup Zone -->
       <rect x="${gx1}" y="${gy1}" width="${gx2 - gx1}" height="${gy2 - gy1}" rx="4" fill="${accSoft}" stroke="${acc}" stroke-width="1.2" stroke-dasharray="4 3"/>
-      <text x="${(gx1 + gx2) / 2}" y="${gy2 - 7}" text-anchor="middle" fill="${accInk}" font-size="10" font-weight="600" style="${halo}">${isZh ? 'SCA 黄金杯区' : 'SCA Ideal Zone'}</text>
+      <text x="${(gx1 + gx2) / 2}" y="${gy2 - 7}" text-anchor="middle" fill="${accInk}" font-size="10" font-weight="600" style="${halo}">${isZh ? '黄金杯区' : 'Ideal Zone'}</text>
 
       <!-- Axes -->
       <line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="${line2}" stroke-width="1"/>

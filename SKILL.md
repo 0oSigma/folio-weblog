@@ -1,95 +1,94 @@
 ---
 name: folio-weblog
 description: >-
-  Build clean, interactive research blogs, academic project pages, and benchmark
-  portals — plus high-taste editorial explainers, product launches, and data
-  stories across any domain — with daylight paper surfaces, 1px hairlines,
-  single-accent palettes, optical sans+serif typography, tabular-nums, frosted
-  sticky headers, segmented controls, and interactive SVG/Canvas charts. Use
-  whenever the user wants a research blog, paper project page, benchmark site,
-  or Apple-inspired / "果味" / editorial interactive webpage.
+  Build clean, visually diverse interactive research blogs, academic project
+  pages, and benchmark portals — plus high-taste monographs and interactive
+  explainers across any domain — choosing deliberately among 6 distinct
+  editorial architectures (tinted band + live stage, asymmetric split + Tufte
+  sidenotes, cinematic visual frame, monumental benchmark, quiet monograph,
+  sidebar portal), 5 distinct title treatments, and 6 calibrated light/dark
+  palettes. Use whenever the user wants a research blog, paper project page,
+  benchmark site, or restrained high-taste interactive webpage.
 ---
 
 # Folio Weblog (`folio-weblog`)
 
-Craft calm, authoritative, high-taste technical and editorial webpages inspired by Apple HIG restraint and modern frontier research publications (AccelerateMD, MIT HAN Lab PEAR, RSIBench, Infrathon, Efficient RSI).
+Build calm, authoritative, **visually varied** interactive research blogs and project pages inspired by top research publications (`Latent Space Programming`, `MIT HAN Lab PEAR`, `Thinking Machines`, `Apple ML Research`, `Transformer Circuits / Distill`, `AccelerateMD`, `Efficient RSI`, `Infrathon`, `RSIBench`, `ciechanow.ski`).
 
-The defining aesthetic is **daylight clarity + optical typography + hairline discipline + tactile micro-interactions** — never generic dark-neon "AI SaaS" templates.
-
----
-
-## Core Design Pillars
-
-1. **Daylight-First Paper & Hairlines**: Start on pure white (`#FFFFFF`), whisper-cool mist (`#F6F7F9`), or warm alabaster (`#F4F5F2`). Separate regions with crisp `1px` hairlines (`var(--line)`) rather than heavy borders or boxy drop shadows. Support an equally disciplined dark mode (`[data-theme="dark"]`) when requested.
-2. **Ink Hierarchy + Single Accent Discipline**: Never use pure `#000000`. Use a 3-tier neutral ink scale (`--ink`, `--ink-2`, `--muted`) paired with **one** signature domain accent (`--accent` + soft tint `--accent-soft`). Reserve multi-hue palettes strictly for categorical data series inside charts.
-3. **Optical Typography & `tabular-nums`**: Pair tight-tracked display sans (`-0.025em` to `-0.045em`) with classical editorial serif (`Source Serif 4`, `Iowan Old Style`, `Charter`, `Songti SC`) for thesis subtitles or prose, plus crisp monospace (`JetBrains Mono` / `SF Mono`) for metrics and code. Apply `font-variant-numeric: tabular-nums` to **every** number, table cell, KPI, rank, and chart tick. Use `text-wrap: balance` on headings and `text-wrap: pretty` on body copy.
-4. **Restrained Frosted Chrome**: Apply `backdrop-filter: saturate(140%) blur(12px)` **only** to sticky navigation bars, floating badges over media, and modal backdrops — never on ordinary content cards.
-5. **Dual-Measure Spatial Rhythm**: Keep prose comfortable to read (`680px–780px` max width) while allowing heroes, charts, and multi-panel figures to breathe wider (`1040px–1280px`). Use generous vertical chapter cadence (`64px–104px`).
-6. **Zero-Chartjunk Interactive Data Viz**: Prefer crisp Retina-scaled HTML5 Canvas, bespoke inline SVG, or CSS bar tracks (`color-mix()` gradients + subtle gridlines) with direct value labels, Apple segmented controls, legend toggles (`aria-pressed`), floating hover tooltips, and `IntersectionObserver` reveal curves (`cubic-bezier(0.2, 0.7, 0.2, 1)`).
+**Core Rule Against Visual Sameness**: Good research blogs share *restraint, optical clarity, and crisp data craft* — **never** a single cookie-cutter hero template. Before writing a line of HTML, explicitly select an **Archetype**, a **Title Treatment**, a **Navigation Chrome**, a **Reading Spine**, and a **Theme Preset** tailored to the subject.
 
 ---
 
-## Workflow
+## Step 1: Pick a Distinct Visual Architecture (Avoid Template Cloning!)
 
-### Step 1: Choose Page Archetype & Theme Preset
+Never default to a centered 2-color `WordWord` splash + pill eyebrow + 4-KPI strip on every project. Choose the archetype that fits the story best:
 
-Pick the **archetype** matching the user's content:
-
-| Archetype | Best For | Signature Layout |
-| :--- | :--- | :--- |
-| **A. Flagship Showcase & Benchmark** | Model/system launches, benchmarks, project homes | Frosted topbar → Monumental centered Hero (eyebrow dot + giant H1 + serif question + pill CTAs + 3/4-col hairline KPI strip) → Sticky left TOC + interactive charts, model cards & filterable matrix |
-| **B. Cinematic Research Blog** | Major research releases, technical storytelling | Frosted topbar → Rounded `22px` hero showcase stage with progress tabs → Centered `760px–880px` column with `192px` sticky left TOC rail → Borderless hairline-divided `.duo`/`.trio` figures → Collapsible appendices & BibTeX |
-| **C. Sidebar Evaluation Hub** | Multi-section leaderboards, benchmark portals, docs | Fixed `280px` left sidebar with scroll-spy outline (collapses to sticky frosted topbar `<1100px`) → Framed hero card + 4-col stat strip + finding cards + segmented leaderboard & expandable task rows |
-| **D. Explorable Technical Essay** | Deep-dive engineering essays, interactive explainers | Minimal topbar → Crisp editorial header + TL;DR left-bar box → Single-column prose (`720px–840px`) interleaved with interactive pill-stepper / slider SVG explorable diagrams |
-
-Pick **one** curated theme preset from [design-tokens.md](./references/design-tokens.md) (or copy [base-tokens.css](./resources/base-tokens.css)):
-
-- `paper-amber` — Warm alabaster `#F4F5F2` + Amber `#D29B1C` (flagship research blogs, robotics/AI narratives)
-- `studio-cobalt` — Pure white / `#F6F7F9` + Cupertino Cobalt `#345CCE` (benchmarks, leaderboards, product showcases)
-- `editorial-teal` — Crisp white / `#F3F6F5` + Deep Teal `#0A6F63` (systems/GPU/HPC studies, bilingual essays)
-- `scholar-rose` — Pure white + Editorial Rose `#BD3566` (long-form serif monographs, scholarly essays)
-
-### Step 2: Adapt Components to the Target Domain
-
-The aesthetic is **domain-agnostic** — never force academic/AI boilerplate (such as BibTeX, arXiv badges, or GPU leaderboards) onto non-academic sites. Map each editorial slot naturally to the user's subject:
-
-| Domain | Hero Proof Slot | Interactive Visual Slot | Matrix / Catalog Slot | Closing Artifact |
+| Archetype | Inspired By | Hero & Title Structure | Navigation & Reading Spine | Best For |
 | :--- | :--- | :--- | :--- | :--- |
-| **Product / Hardware Launch** | 3–4 spec KPI strip or rounded `22px` showcase stage | Live spec / acoustics / battery curve explorer | Model & material comparison matrix | Spec sheet & collapsible FAQ |
-| **Craft / Culinary / Lifestyle Monograph** | Serif thesis + golden-ratio KPI strip | Dual-slider physics / sensory balance SVG + process curve | Filterable origin / catalog atlas with tasting modal | Copyable recipe / field guide |
-| **Data Journalism / Climate / Urban** | Headline thesis + verified metric strip | Interactive time-series Canvas + scenario slider | Searchable city / neighborhood scorecard | Methodology notes & data sources |
-| **Finance / Macro / Strategy Report** | Executive summary + key macro KPIs | Interactive yield / sensitivity SVG + timeline milestones | Filterable sector / portfolio table | Risk disclosures & exportable summary |
-| **AI / Research / Systems Benchmark** | Authors + pill CTAs + headline speedup KPIs | Multi-run Canvas trajectory + roofline/verifier explainer | Filterable workload heatmap + trace dialog | Repro CLI command & BibTeX |
+| **1. `band-stage`** | *Latent Space Programming* | **No top navbar.** Full-width tinted top band (`#F1EEE6` / `#0B0B0D`), **left-aligned condensed bold sentence H1** + single circular theme button, horizontal `dt/dd` metadata ledger, directly above a **16:9 dark interactive showcase stage** (`border-radius: 14px`) with scenario controls. | Collapsible left TOC pill (`toc-off` toggle) starting *below* the band; `720px` prose with `1040px` breakout figures. | Visual/multimodal/generative AI papers, interactive simulations, robotics or physics demos |
+| **2. `asymmetric-margin`** | *Apple ML Research*, *Thinking Machines*, *Distill* | **Asymmetric 12-col split header** (left 3 cols: category, venue, year, compact links; right 8–9 cols: **left-aligned serif or sans multi-line H1** + authors + `1px` rule). Zero centered splash, zero eyebrow pill. | **Tufte margin layout**: `680px` reading column paired with **right-hand margin sidenotes** aligned next to anchor paragraphs. | Theoretical/interpretability papers, long-form research blogs, sensory/scientific monographs |
+| **3. `cinematic-frame`** | *MIT HAN Lab PEAR* | Frosted sticky topbar → **Full-width `22px` rounded dark media/canvas showcase frame** with H1 overlaid at bottom-left over a subtle dark gradient scrim + progress-underline switcher tabs + author/link bar underneath. | Sticky left TOC rail (`192px`) with accent active bar; **borderless `.ae-duo`/`.ae-trio` figures** split by `1px` vertical hairlines. | Flagship robotics/video/hardware releases, product stories with hero visual proof |
+| **4. `monumental-benchmark`** | *AccelerateMD*, *RSIBench* | Frosted sticky topbar → **Centered monumental tight-tracked H1** + classical serif thesis question + pill CTAs + **3-or-4 column hairline KPI strip (`<dl>`)**. *(Use specifically for benchmarks & headline metric launches — not generic essays!)* | Dual-measure shell with sticky left TOC, Apple segmented metric tabs, `color-mix()` score bars, 2px top-accented model cards, filterable matrix. | Benchmarks, leaderboards, systems/GPU optimization evaluations |
+| **5. `quiet-monograph`** | *Efficient RSI*, *Infrathon Blog*, *ciechanow.ski* | **Zero hero spectacle.** Minimal thin header (or `← Back` link) → **Left-aligned sentence-case H1** (`clamp(1.8rem, 3.6vw, 2.5rem)`) + muted subtitle + date + `1px` rule, diving straight into a TL;DR callout or prose above the fold. | Clean single-column reading canvas (`720px–820px`), zero sidebar, borderless inline SVG/Canvas explainers embedded seamlessly in text. | Deep-dive engineering essays, interactive textbooks, opinionated research notes |
+| **6. `sidebar-portal`** | *Infrathon Home* | **Fixed `260px–280px` left sidebar** (nav + scroll-spy outline; collapses to frosted topbar `<1100px`) → Right content canvas on cool mist (`#F6F7F9`) with crisp framed hero card, partner strip, and expandable task/catalog rows. | Permanent workspace navigation for multi-section benchmark hubs, catalogs, or documentation sites. | Multi-view evaluation portals, living benchmarks, living specs |
 
-Consult [component-patterns.md](./references/component-patterns.md) for exact HTML/CSS/JS patterns. Every complete page should include:
+### Title Treatment Variety Checklist
 
-1. **Sticky Frosted Header**: Brand wordmark, restrained inline nav links, optional compact controls (Apple segmented CN/EN toggle, Light/Dark toggle, or primary action pill).
-2. **Hero With Immediate Thesis & Proof**: Status eyebrow (with subtle `6px` dot), tight-tracked H1 (optional single accented phrase), serif subtitle or crisp dek, pill CTA buttons (solid primary ink + hairline secondary), and a hairline-divided KPI stat strip (`<dl>`) or cinematic rounded showcase stage.
-3. **Orientation Chrome**: Sticky left TOC rail with scroll-spy active accent border on desktop (`>=1100px`), gracefully collapsing into a clean `<details>` collapsible outline on mobile.
-4. **Interactive Visual Evidence**: Include at least 1–2 genuine interactive elements appropriate to the domain (e.g., segmented view switcher, clickable timeline milestones, live slider explorable diagram, filterable comparison table with hover tooltips, click-to-inspect `<dialog>` modal).
-5. **Domain-Appropriate Finish**: Copyable structured artifact (recipe, spec summary, CLI command, or BibTeX), collapsible `<details>` notes/appendices, and a quiet hairline footer.
+Pick **one** deliberate title voice — do not reuse the same formula across sibling pages:
 
-For design cross-checks against the six source references, see [reference-anatomy.md](./references/reference-anatomy.md).
+1. **Condensed Left-Aligned Sentence Title** (`Inter Tight` 700, `-0.035em`, flush-left above a `dt/dd` ledger) → `band-stage`
+2. **Stately Serif Editorial Title** (`Source Serif 4` / `Iowan Old Style` 400–500, flush-left inside an asymmetric split) → `asymmetric-margin`
+3. **Quiet Humanist Essay Title** (`Hanken Grotesk` / `Inter` 650, compact left-aligned, immediate prose) → `quiet-monograph`
+4. **Stage-Overlaid Geometric Title** (White light/medium display type over bottom-left scrim of a `22px` hero frame) → `cinematic-frame`
+5. **Monumental Centered Wordmark + Serif Question** (Tight `-0.042em` display H1 + large serif thesis + KPI strip) → `monumental-benchmark` only
 
-### Step 3: Enforce Anti-Slop Guardrails
+---
 
-Before finalizing code, verify **none** of these common defects appear:
+## Step 2: Pick One Curated Theme Preset
 
-- **No neon-on-black / purple-blue gradient slop** (`#6366f1 -> #a855f7` hero glow, glowing neon borders).
-- **No card-itis**: Do not wrap every paragraph or multi-panel figure in separate shadowed white boxes. Use borderless `.duo`/`.trio` layouts divided by `1px` vertical hairlines (`var(--line)`), reserving bordered cards for distinct data modules.
-- **No frosted glass abuse**: Keep `backdrop-filter` strictly on sticky chrome, floating media pills, tooltips, and modal overlays.
-- **No emoji bullets or icon-circle feature clichés**: Use clean typographic numerals, inline micro-bars, or subtle `1.5px`-stroke monochrome icons.
-- **No unaligned numeric jitter**: Enforce `font-variant-numeric: tabular-nums` on all KPIs, tables, counters, and axes.
-- **No broken accessibility or motion**: Always include `:focus-visible`, `scroll-margin-top`, `@media (prefers-reduced-motion: reduce)`, `@media print`, and clean responsive behavior down to `375px`.
+See [design-tokens.md](./references/design-tokens.md) and [base-tokens.css](./resources/base-tokens.css) for exact light/dark values:
 
-### Step 4: Audit & Visually Verify
+- `sand-terracotta` — Warm cream `#FBFAF7` + Sand top band `#F1EEE6` + Burnt Sienna `#9A4A0C` / Stage Amber `#FFB846` (*Latent Space Programming*)
+- `tufte-ink` — Pure museum white `#FFFFFF` + Deep Charcoal `#181A1F` + Cobalt `#0155BF` + Soft Highlight Yellow wash (*Thinking Machines / Apple MLR / Distill*)
+- `paper-amber` — Warm alabaster `#F4F5F2` + Warm Amber `#D29B1C` (*PEAR*)
+- `studio-cobalt` — Pure white / Cool mist `#F6F7F9` + Cobalt `#345CCE` (*RSIBench / Infrathon*)
+- `editorial-teal` — Crisp white / Mist `#F3F6F5` + Forest Teal `#0A6F63` (*AccelerateMD / Efficient RSI*)
+- `scholar-rose` — Pure white `#FFFFFF` + Editorial Rose `#BD3566` (*Infrathon Blog*)
 
-1. Run the built-in static quality auditor ([audit_page.py](./scripts/audit_page.py)) against the generated HTML/CSS directory:
+---
+
+## Step 3: Adapt Components & Domain Artifacts
+
+Consult [component-patterns.md](./references/component-patterns.md) for HTML/CSS/JS recipes and [reference-anatomy.md](./references/reference-anatomy.md) for real-world comparisons.
+
+Match closing artifacts naturally to the domain — never force BibTeX or leaderboards onto non-academic pages:
+- **Research Blog / Paper**: Interactive live playground or trajectory canvas, methodology / roofline SVG, structured metadata ledger, CLI repro / BibTeX, right-hand sidenotes or collapsible appendices.
+- **Benchmark Portal**: Segmented metric leaderboard, 2px-accented model cards, searchable heatmap matrix + `<dialog>` trace modal.
+- **Cross-Domain Monograph / Product / Data Story**: Interactive physical/sensory/financial SVG & Canvas models, filterable catalog or regional scorecard + detail modal, copyable recipe / spec card / field notes.
+
+---
+
+## Step 4: Enforce Shared Craft & Anti-Slop Guardrails
+
+Even across 6 totally different layouts, always keep these shared craft fundamentals:
+
+- **Ink & Accent Restraint**: Never use pure `#000000` body ink or neon-purple/cyan gradients (`#6366f1 -> #a855f7`). Use a 3-tier neutral ink hierarchy + 1 signature accent; reserve multi-hue palettes strictly for chart series.
+- **Hairlines Over Card-itis**: Prefer `1px` hairlines (`var(--line)`) and borderless `.ae-duo`/`.ae-trio` vertical dividers over wrapping every block in heavy shadowed boxes.
+- **Optical Type & `tabular-nums`**: `-webkit-font-smoothing: antialiased`, `text-wrap: balance` on headings, `text-wrap: pretty` on prose, and `font-variant-numeric: tabular-nums` on every numeric readout, table cell, counter, and axis tick.
+- **Restrained Frosted Chrome**: Only apply `backdrop-filter` to sticky navbars (when used), overlays inside dark media stages, tooltips, and modal backdrops. No-navbar pages (`band-stage`, `quiet-monograph`) may use zero `backdrop-filter` on page chrome.
+- **Accessibility, Motion & Print**: Always include `:focus-visible`, `[id] { scroll-margin-top }`, `@media (prefers-reduced-motion: reduce)`, `@media print`, and clean responsive behavior down to `375px`.
+- **Clean Placeholders in Demos**: When generating example/demo pages without user-supplied paper metadata, never invent personal author names, real commercial trademarks, or synthetic benchmark scores attributed to real third-party models/products — use clearly labeled synthetic placeholders instead.
+
+---
+
+## Step 5: Audit & Visually Verify
+
+1. Run the built-in static quality auditor ([audit_page.py](./scripts/audit_page.py)):
    ```bash
    python3 <skill-dir>/scripts/audit_page.py <path/to/index.html>
    ```
-   Fix every reported `FAIL` and address `WARN` items where applicable.
-2. Serve locally (e.g., `python3 -m http.server`) and inspect the live page in a browser at **desktop (`1440px`)** and **mobile (`390px`)** viewports, verifying:
-   - Hero above-the-fold composition, typography hierarchy, and contrast.
-   - All interactive controls (segmented tabs, chart hover/click states, sliders, filters, copy buttons, light/dark or language toggles).
-   - Zero horizontal overflow (`document.documentElement.scrollWidth <= window.innerWidth`), zero console errors, crisp Retina canvas/SVG rendering.
+   Resolve every `FAIL` and review `WARN` items.
+2. Preview locally in a browser at desktop (`1440px`) and mobile (`390px`) widths:
+   - Verify the chosen archetype looks unmistakably true to its layout (not a re-skinned clone of another archetype).
+   - Exercise every interactive widget (stage switcher, sliders, segmented tabs, hover tooltips, modals, collapsible TOC, theme/language switches).
+   - Confirm zero console errors, zero SVG label collisions, and zero horizontal overflow.

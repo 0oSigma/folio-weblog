@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WarpCraft · Can Coding Agents Saturate Blackwell Tensor Cores?</title>
-  <meta name="description" content="Interactive benchmark showcase built with the folio-weblog skill, evaluating autonomous CUDA kernel optimization across 16 production GPU workloads.">
+  <title>WarpCraft · Can Coding Agents Saturate Modern Tensor Cores?</title>
+  <meta name="description" content="Interactive benchmark showcase built with the folio-weblog skill, evaluating autonomous GPU kernel optimization across 16 synthetic workloads.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
@@ -40,10 +40,10 @@
       <div class="ae-nav-actions">
         <!-- Tactile 4-Preset Swatch Switcher (Apple finish-dot inspired) -->
         <div class="preset-dots" role="group" aria-label="Editorial style preset">
-          <button type="button" class="preset-dot" data-preset-btn="paper-amber" aria-pressed="true" title="Paper Amber (PEAR)"></button>
-          <button type="button" class="preset-dot" data-preset-btn="studio-cobalt" aria-pressed="false" title="Studio Cobalt (RSIBench)"></button>
-          <button type="button" class="preset-dot" data-preset-btn="editorial-teal" aria-pressed="false" title="Editorial Teal (AccelerateMD)"></button>
-          <button type="button" class="preset-dot" data-preset-btn="scholar-rose" aria-pressed="false" title="Scholar Rose (Monograph)"></button>
+          <button type="button" class="preset-dot" data-preset-btn="paper-amber" aria-pressed="true" title="Paper Amber"></button>
+          <button type="button" class="preset-dot" data-preset-btn="studio-cobalt" aria-pressed="false" title="Studio Cobalt"></button>
+          <button type="button" class="preset-dot" data-preset-btn="editorial-teal" aria-pressed="false" title="Editorial Teal"></button>
+          <button type="button" class="preset-dot" data-preset-btn="scholar-rose" aria-pressed="false" title="Scholar Rose"></button>
         </div>
 
         <!-- Apple Segmented Language Switcher -->
@@ -77,15 +77,15 @@
       <h1 class="ae-hero-title">Warp<span>Craft</span></h1>
 
       <p class="ae-hero-question" data-i18n="hero_question">
-        Can autonomous coding agents saturate Blackwell Tensor Cores from scratch?
+        Can autonomous coding agents saturate modern Tensor Cores from scratch?
       </p>
 
       <p class="ae-hero-dek" data-i18n="hero_dek">
-        We benchmark six frontier coding agents on 16 real-world CUDA kernels under an 8-hour hardware-in-the-loop budget on a single RTX 5090 — measuring end-to-end speedup, Tensor Core MFU, and verification efficiency.
+        An illustrative synthetic benchmark comparing six coding agent profiles on 16 GPU kernels under an 8-hour hardware-in-the-loop budget — measuring end-to-end speedup, Tensor Core MFU, and verification efficiency.
       </p>
 
       <div class="hero-meta">
-        <span data-i18n="hero_authors">Systems &amp; Kernel Optimization Group · Illustrative Benchmark Suite</span>
+        <span data-i18n="hero_authors">Illustrative Synthetic Benchmark · Demo Suite</span>
         <span class="meta-sep" aria-hidden="true">·</span>
         <span class="mono" data-i18n="hero_date">December 2026</span>
       </div>
@@ -116,7 +116,7 @@
         </div>
         <div>
           <dt data-i18n="kpi_budget_label">Wall-clock budget per agent</dt>
-          <dd>8<span class="ae-unit">h · RTX 5090</span></dd>
+          <dd>8<span class="ae-unit">h · Single GPU</span></dd>
         </div>
       </dl>
     </section>
@@ -157,25 +157,25 @@
           <aside class="ae-tldr" aria-label="TL;DR">
             <div class="tldr-label">TL;DR</div>
             <p data-i18n="tldr_body">
-              <strong>Long-horizon coding agents already rival senior GPU engineers on isolated CUDA kernels — provided the verifier loop is fast and faithful.</strong> Across 16 held-out Blackwell workloads, the leading agent reaches a <strong>3.48×</strong> geometric-mean speedup (<strong>79.4%</strong> peak MFU) over PyTorch <code>torch.compile</code>, yet spends <strong>61%</strong> of its wall-clock budget waiting on compilation and profiling unless incremental verification is enabled.
+              <strong>Long-horizon coding agents can close much of the gap to hand-tuned GPU kernels — provided the verifier loop is fast and faithful.</strong> Across 16 synthetic GPU workloads, the leading demo profile reaches a <strong>3.48×</strong> geometric-mean speedup (<strong>79.4%</strong> peak MFU) over the default compiler baseline, yet spends <strong>61%</strong> of its wall-clock budget waiting on compilation and profiling unless incremental verification is enabled.
             </p>
           </aside>
 
           <div class="ae-prose serif-prose">
             <p data-i18n="intro_p1">
-              Modern GPU optimization sits at the intersection of micro-architectural reasoning and relentless empirical search. Moving a fused attention or MoE dispatch kernel from 34% to 79% Tensor Core utilization requires coordinating register pressure, shared-memory bank conflicts, asynchronous TMA loads, and warp specialization — none of which can be verified from static source inspection alone.
+              Modern GPU optimization sits at the intersection of micro-architectural reasoning and relentless empirical search. Moving a fused attention or MoE dispatch kernel from 34% to 79% Tensor Core utilization requires coordinating register pressure, shared-memory bank conflicts, asynchronous bulk loads, and warp specialization — none of which can be verified from static source inspection alone.
             </p>
             <p data-i18n="intro_p2">
-              Unlike one-shot code generation benchmarks, <strong>WarpCraft</strong> gives each agent a clean sandbox container, an isolated RTX 5090, Nsight Compute counters, and a strict 8-hour wall-clock budget. Every submitted patch must pass randomized FP16/BF16 numerical tolerances before timing is recorded.
+              Unlike one-shot code generation benchmarks, <strong>WarpCraft</strong> gives each agent a clean sandbox container, an isolated target GPU, hardware profiler counters, and a strict 8-hour wall-clock budget. Every submitted patch must pass randomized FP16/BF16 numerical tolerances before timing is recorded.
             </p>
           </div>
 
-          <!-- Hairline-divided 3-pillar strip (AccelerateMD + PEAR borderless aesthetic) -->
+          <!-- Hairline-divided 3-pillar strip -->
           <ol class="pillar-grid">
             <li>
               <span class="pillar-num">01</span>
               <h3 data-i18n="pillar1_t">Hardware-in-the-Loop</h3>
-              <p data-i18n="pillar1_d">Agents compile with <code>nvcc</code>, inspect SASS &amp; stall counters, and iterate autonomously on real Blackwell silicon.</p>
+              <p data-i18n="pillar1_d">Agents compile kernels, inspect hardware stall counters, and iterate autonomously on real GPU silicon.</p>
             </li>
             <li>
               <span class="pillar-num">02</span>
@@ -196,7 +196,7 @@
             <div>
               <div class="ae-chapter-kicker">01 · BENCHMARK RESULTS</div>
               <h2 data-i18n="sec1_title">Overall leaderboard</h2>
-              <p class="section-sub" data-i18n="sec1_sub">Geometric-mean performance across all 16 held-out RTX 5090 workloads. Switch metric views to inspect compute saturation and API efficiency.</p>
+              <p class="section-sub" data-i18n="sec1_sub">Illustrative geometric-mean performance across 16 synthetic GPU workloads. Switch metric views to inspect compute saturation and token efficiency.</p>
             </div>
 
             <!-- Apple Segmented Metric Switcher -->
@@ -210,7 +210,7 @@
           <!-- Horizontal Pure-CSS Score Bar Chart -->
           <figure class="figure-clean">
             <div class="score-meta-bar">
-              <span class="mono" id="lb-axis-label">Geometric-mean speedup over PyTorch Eager + torch.compile (higher is better)</span>
+              <span class="mono" id="lb-axis-label">Geometric-mean speedup over default compiler baseline (higher is better)</span>
               <span class="ref-key"><i aria-hidden="true"></i> <span id="lb-ref-label">Baseline (1.00×)</span></span>
             </div>
             <div class="score-chart-wrap" id="lb-bars-wrap">
@@ -226,7 +226,7 @@
               </div>
             </div>
             <figcaption data-i18n="lb_caption">
-              <strong>Figure 1.</strong> All agents run identically packaged Docker environments with zero internet access and locked clocks (RTX 5090 · CUDA 13.1). Hover any bar for full pass-rate and token-cost breakdown.
+              <strong>Figure 1.</strong> Illustrative synthetic benchmark figures simulating isolated offline containers with locked GPU clocks. Hover any bar for pass-rate and budget breakdown.
             </figcaption>
           </figure>
 
@@ -285,16 +285,16 @@
           <h2 data-i18n="sec3_title">Roofline climbing &amp; the speed of verification</h2>
           <div class="ae-prose">
             <p data-i18n="sec3_intro">
-              Two bottlenecks govern whether an autonomous agent breaks past the 2× plateau: physically migrating the kernel up the Blackwell roofline, and shrinking verifier latency so more hypotheses survive per GPU-hour. Step through the kernel stages or drag the verification latency slider below.
+              Two bottlenecks govern whether an autonomous agent breaks past the 2× plateau: physically migrating the kernel up the GPU roofline, and shrinking verifier latency so more hypotheses survive per GPU-hour. Step through the kernel stages or drag the verification latency slider below.
             </p>
           </div>
 
-          <!-- Interactive Pill Stepper + Inline Slider (Efficient RSI pattern) -->
+          <!-- Interactive Pill Stepper + Inline Slider -->
           <div class="explainer-controls">
             <div class="pill-steps" id="roofline-steps" role="group" aria-label="Optimization stage">
-              <button type="button" class="pill-step is-active" data-stage="0" data-i18n="st_0">1. Unfused PyTorch</button>
+              <button type="button" class="pill-step is-active" data-stage="0" data-i18n="st_0">1. Unfused Baseline</button>
               <button type="button" class="pill-step" data-stage="1" data-i18n="st_1">2. Tiled SMEM</button>
-              <button type="button" class="pill-step" data-stage="2" data-i18n="st_2">3. Async TMA</button>
+              <button type="button" class="pill-step" data-stage="2" data-i18n="st_2">3. Async Pipeline</button>
               <button type="button" class="pill-step" data-stage="3" data-i18n="st_3">4. Warp-Specialized</button>
             </div>
             <label class="inline-slider">
@@ -304,11 +304,11 @@
             </label>
           </div>
 
-          <!-- Borderless 2-Panel Figure (PEAR hairline split!) -->
+          <!-- Borderless 2-Panel Figure -->
           <figure class="figure-clean">
             <div class="ae-duo explainer-duo">
               <div class="ae-panel">
-                <div class="panel-kicker" data-i18n="panel_a_k">Panel A · Blackwell Roofline</div>
+                <div class="panel-kicker" data-i18n="panel_a_k">Panel A · GPU Roofline Model</div>
                 <h4 class="panel-title" id="roof-panel-title" data-i18n="panel_a_t">Operating point climbs from memory-bound to Tensor Core ceiling</h4>
                 <svg id="roofline-svg" class="editorial-svg" viewBox="0 0 460 270" role="img" aria-label="Interactive GPU roofline model"></svg>
                 <p class="panel-caption" id="roof-caption"></p>
@@ -363,11 +363,11 @@
                 <tr>
                   <th>Workload</th>
                   <th>Category</th>
-                  <th>Claude Opus 4.6</th>
-                  <th>Gemini 3.1 Pro</th>
-                  <th>GPT-5.3 Codex</th>
-                  <th>DeepSeek-R2</th>
-                  <th>Qwen3-Coder</th>
+                  <th>Agent Alpha</th>
+                  <th>Agent Borealis</th>
+                  <th>Agent Cobalt</th>
+                  <th>Agent Delta</th>
+                  <th>Agent Echo</th>
                 </tr>
               </thead>
               <tbody id="matrix-body"></tbody>
@@ -383,22 +383,22 @@
 
           <div class="cmd-block">
             <div class="cmd-bar">
-              <span class="mono">bash · RTX 5090 Slurm Allocation</span>
+              <span class="mono">bash · Container Evaluation Harness</span>
               <button type="button" class="copy-btn" data-copy-target="cmd-code">Copy</button>
             </div>
-            <pre><code id="cmd-code">srun -p gpu --gres=gpu:rtx5090:1 --time=08:00:00 \
-  warpcraft-eval --suite blackwell-16 \
-  --agent claude-opus-4.6 \
-  --verify-mode incremental-ncu \
-  --out ./runs/opus_8h_trace.jsonl</code></pre>
+            <pre><code id="cmd-code">docker run --rm --gpus 1 warpcraft-demo:latest \
+  --suite synthetic-16 \
+  --agent agent-alpha \
+  --verify-mode incremental \
+  --out ./runs/alpha_8h_trace.jsonl</code></pre>
           </div>
 
-          <!-- PEAR-style borderless hairline <details> appendices -->
+          <!-- Borderless hairline <details> appendices -->
           <div class="apx-list">
             <details class="apx-item">
               <summary data-i18n="apx1_q">Appendix A · Hardware environment &amp; clock locking protocol</summary>
               <div class="apx-body">
-                All timings are measured on a single NVIDIA GeForce RTX 5090 (32 GB GDDR7, SM120, 1.79 TB/s HBM/GDDR7 peak bandwidth) with persistence mode enabled, thermal steady-state warmup (50 iterations), and L2 cache flush between measured CUDA events. Every agent executes inside an isolated cgroup without cross-run memory reuse.
+                Illustrative profile modeled after a single high-bandwidth desktop GPU (32 GB memory, 1.79 TB/s peak memory bandwidth, 209 TFLOP/s FP16 ceiling) with steady-state warmup (50 iterations) and L2 cache flush between timed kernel launches inside an isolated container.
               </div>
             </details>
             <details class="apx-item">
@@ -412,22 +412,15 @@
           <h3 class="sub-heading" id="cite">BibTeX</h3>
           <div class="bib-card">
             <button type="button" class="copy-btn bib-copy" data-copy-target="bib-code">Copy</button>
-            <pre><code id="bib-code">@article{warpcraft2026demo,
-  title   = {WarpCraft: Benchmarking Autonomous CUDA Kernel Optimization on Blackwell GPUs},
-  author  = {Systems and Kernel Optimization Group},
-  journal = {folio-weblog Skill Showcase},
-  year    = {2026},
-  note    = {Illustrative interactive demo page}
+            <pre><code id="bib-code">@misc{warpcraft2026demo,
+  title = {WarpCraft: Illustrative GPU Kernel Optimization Benchmark},
+  note  = {Synthetic interactive demo page built with folio-weblog (monumental-benchmark)},
+  year  = {2026}
 }</code></pre>
           </div>
 
-          <h3 class="sub-heading">Design Inspiration References</h3>
-          <ol class="ref-list">
-            <li id="ref-1"><span class="ref-num">[1]</span> <span>AccelerateMD — <em>Can Coding Agents Speed Up Molecular Dynamics?</em> Monumental typography, bilingual segmented toggle, and interactive milestone trajectories.</span></li>
-            <li id="ref-2"><span class="ref-num">[2]</span> <span>MIT HAN Lab PEAR — <em>Training Reasoning Models in Simulation to Natively Use Real Robots.</em> Warm alabaster paper, frosted header, sticky left TOC rail, and borderless hairline multi-panel figures.</span></li>
-            <li id="ref-3"><span class="ref-num">[3]</span> <span>Efficient RSI — <em>Is infra ready for recursive self-improvement?</em> Borderless interactive SVG explainers, pill steppers, and live verification sliders.</span></li>
-            <li id="ref-4"><span class="ref-num">[4]</span> <span>RSIBench &amp; Infrathon — Clean benchmark leaderboards, 2px-accented model cards, searchable matrices, and frosted modal trace inspectors.</span></li>
-          </ol>
+          <h3 class="sub-heading">Demo Note</h3>
+          <p class="table-footnote">All agent codenames, speedups, traces, and rooflines on this page are synthetic placeholders created solely to demonstrate the <code>monumental-benchmark</code> archetype of <code>folio-weblog</code>.</p>
         </section>
       </article>
     </div>

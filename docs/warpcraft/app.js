@@ -6,33 +6,33 @@
      ======================================================================== */
   const AGENTS = [
     {
-      id: 'opus', name: 'Claude Opus 4.6', harness: '8h · 46 commits', colorVar: '--s3',
+      id: 'alpha', name: 'Agent Alpha', harness: '8h · 46 commits', colorVar: '--s3',
       speedup: 3.48, mfu: 79.4, efficiency: 2.18, cost: '$15.90', pass: '16 / 16', status: 'Verified',
       // [hour, speedup] monotonic best-so-far
       trace: [[0,1.0],[0.35,1.24],[0.85,1.66],[1.4,1.72],[2.1,2.34],[3.0,2.42],[4.2,3.06],[5.6,3.18],[6.7,3.41],[8.0,3.48]]
     },
     {
-      id: 'gemini', name: 'Gemini 3.1 Pro', harness: '8h · 52 commits', colorVar: '--s1',
+      id: 'borealis', name: 'Agent Borealis', harness: '8h · 52 commits', colorVar: '--s1',
       speedup: 3.21, mfu: 74.8, efficiency: 2.94, cost: '$10.90', pass: '16 / 16', status: 'Verified',
       trace: [[0,1.0],[0.4,1.31],[1.1,1.78],[2.0,2.14],[2.9,2.52],[4.1,2.78],[5.4,3.04],[6.9,3.16],[8.0,3.21]]
     },
     {
-      id: 'codex', name: 'GPT-5.3 Codex', harness: '8h · 39 commits', colorVar: '--s2',
+      id: 'cobalt', name: 'Agent Cobalt', harness: '8h · 39 commits', colorVar: '--s2',
       speedup: 2.96, mfu: 70.2, efficiency: 2.12, cost: '$13.95', pass: '15 / 16', status: 'Verified',
       trace: [[0,1.0],[0.5,1.28],[1.3,1.62],[2.3,1.98],[3.5,2.44],[4.8,2.68],[6.1,2.87],[7.3,2.96],[8.0,2.96]]
     },
     {
-      id: 'deepseek', name: 'DeepSeek-R2', harness: '8h · 61 commits', colorVar: '--s4',
+      id: 'delta', name: 'Agent Delta', harness: '8h · 61 commits', colorVar: '--s4',
       speedup: 2.64, mfu: 63.5, efficiency: 3.88, cost: '$6.80', pass: '15 / 16', status: 'Verified',
       trace: [[0,1.0],[0.45,1.19],[1.4,1.52],[2.6,1.89],[3.9,2.21],[5.2,2.46],[6.8,2.61],[8.0,2.64]]
     },
     {
-      id: 'qwen', name: 'Qwen3-Coder', harness: '8h · 48 commits', colorVar: '--s6',
+      id: 'echo', name: 'Agent Echo', harness: '8h · 48 commits', colorVar: '--s6',
       speedup: 2.38, mfu: 57.9, efficiency: 3.66, cost: '$6.50', pass: '14 / 16', status: 'Provisional',
       trace: [[0,1.0],[0.6,1.16],[1.6,1.44],[2.8,1.76],[4.4,2.08],[6.0,2.29],[7.4,2.38],[8.0,2.38]]
     },
     {
-      id: 'stock', name: 'torch.compile (Stock)', harness: 'Inductor max-autotune', colorVar: '--s-base',
+      id: 'stock', name: 'Compiler Baseline', harness: 'Default autotune', colorVar: '--s-base',
       speedup: 1.00, mfu: 34.2, efficiency: 0.00, cost: '$0.00', pass: '16 / 16', status: 'Baseline',
       trace: [[0,1.0],[8.0,1.0]]
     }
@@ -54,7 +54,7 @@
     {
       idx: 3, t: 4.20, y: 3.06,
       title: 'Warp-specialized TMA producer / consumer split',
-      desc: 'Dedicates 1 producer warp group exclusively to Blackwell TMA bulk tensor copies while 2 consumer warp groups sustain continuous wgmma / tcgen05 issue without barrier bubbles.',
+      desc: 'Dedicates 1 producer warp group exclusively to asynchronous bulk tensor copies while 2 consumer warp groups sustain continuous matrix-multiply issue without barrier bubbles.',
       metrics: 'Elapsed: 4.20h · Speedup: 2.34× → 3.06× · Warp stall (short scoreboard): −68%'
     },
     {
@@ -92,20 +92,20 @@
 
   const ROOFLINE_STAGES = [
     {
-      name: '1. Unfused PyTorch', ai: 11, tflops: 19.2,
-      caption: '<strong>Stage 1 (Unfused):</strong> Repeated HBM round-trips for QKᵀ, softmax, and dropout trap the kernel deep on the 1.79 TB/s memory slope (11 FLOP/B → 19.2 TFLOP/s, 9.2% MFU).'
+      name: '1. Unfused Baseline', ai: 11, tflops: 19.2,
+      caption: '<strong>Stage 1 (Unfused):</strong> Repeated global memory round-trips for QKᵀ, softmax, and dropout trap the kernel deep on the 1.79 TB/s memory slope (11 FLOP/B → 19.2 TFLOP/s, 9.2% MFU).'
     },
     {
       name: '2. Tiled SMEM', ai: 48, tflops: 84.0,
       caption: '<strong>Stage 2 (Swizzled SMEM Tiling):</strong> Keeping tiles resident in shared memory raises arithmetic intensity 4.4× to 48 FLOP/B, climbing smoothly up the memory roof (84.0 TFLOP/s).'
     },
     {
-      name: '3. Async TMA', ai: 138, tflops: 146.5,
-      caption: '<strong>Stage 3 (Async TMA Pipeline):</strong> Crossing the Blackwell ridge point (~116 FLOP/B) shifts the bottleneck from DRAM bandwidth to Tensor Core issue throughput (146.5 TFLOP/s, 70% MFU).'
+      name: '3. Async Pipeline', ai: 138, tflops: 146.5,
+      caption: '<strong>Stage 3 (Async Pipeline):</strong> Crossing the hardware ridge point (~116 FLOP/B) shifts the bottleneck from DRAM bandwidth to Tensor Core issue throughput (146.5 TFLOP/s, 70% MFU).'
     },
     {
       name: '4. Warp-Specialized', ai: 210, tflops: 166.2,
-      caption: '<strong>Stage 4 (Warp-Specialized + Fused Epilogue):</strong> Eliminating register spills and producer/consumer barriers reaches 166.2 TFLOP/s — 79.4% of peak Blackwell FP16 Tensor Core ceiling.'
+      caption: '<strong>Stage 4 (Warp-Specialized + Fused Epilogue):</strong> Eliminating register spills and producer/consumer barriers reaches 166.2 TFLOP/s — 79.4% of peak FP16 Tensor Core ceiling.'
     }
   ];
 
@@ -117,38 +117,38 @@
       nav_overview: 'Overview', nav_leaderboard: 'Leaderboard', nav_trajectories: 'Trajectories',
       nav_explainer: 'Explainer', nav_matrix: 'Matrix', nav_reproduce: 'Reproduce',
       hero_eyebrow: 'TECHNICAL SHOWCASE · FOLIO-WEBLOG SKILL DEMO',
-      hero_question: 'Can autonomous coding agents saturate Blackwell Tensor Cores from scratch?',
-      hero_dek: 'We benchmark six frontier coding agents on 16 real-world CUDA kernels under an 8-hour hardware-in-the-loop budget on a single RTX 5090 — measuring end-to-end speedup, Tensor Core MFU, and verification efficiency.',
-      hero_authors: 'Systems & Kernel Optimization Group · Illustrative Benchmark Suite',
+      hero_question: 'Can autonomous coding agents saturate modern Tensor Cores from scratch?',
+      hero_dek: 'An illustrative synthetic benchmark comparing six coding agent profiles on 16 GPU kernels under an 8-hour hardware-in-the-loop budget — measuring end-to-end speedup, Tensor Core MFU, and verification efficiency.',
+      hero_authors: 'Illustrative Synthetic Benchmark · Demo Suite',
       hero_date: 'December 2026',
       cta_leaderboard: 'Explore Leaderboard', cta_trajectories: 'Inspect Trajectories',
       cta_explainer: 'Roofline Lab', cta_reproduce: 'Reproduce',
       kpi_speedup_label: 'Peak geo-mean speedup', kpi_mfu_label: 'Peak Tensor Core MFU',
-      kpi_tasks_label: 'Verified CUDA workloads', kpi_budget_label: 'Wall-clock budget per agent',
+      kpi_tasks_label: 'Verified GPU workloads', kpi_budget_label: 'Wall-clock budget per agent',
       toc_title: 'Contents', toc_tldr: 'TL;DR', toc_leaderboard: 'Leaderboard',
       toc_trajectories: 'Agent Trajectories', toc_explainer: 'Roofline & Loop',
       toc_matrix: 'Workload Matrix', toc_reproduce: 'Reproduce & Cite',
       sec0_title: 'Why autonomous kernel engineering is an infra stress test',
-      tldr_body: '<strong>Long-horizon coding agents already rival senior GPU engineers on isolated CUDA kernels — provided the verifier loop is fast and faithful.</strong> Across 16 held-out Blackwell workloads, the leading agent reaches a <strong>3.48×</strong> geometric-mean speedup (<strong>79.4%</strong> peak MFU) over PyTorch <code>torch.compile</code>, yet spends <strong>61%</strong> of its wall-clock budget waiting on compilation and profiling unless incremental verification is enabled.',
-      intro_p1: 'Modern GPU optimization sits at the intersection of micro-architectural reasoning and relentless empirical search. Moving a fused attention or MoE dispatch kernel from 34% to 79% Tensor Core utilization requires coordinating register pressure, shared-memory bank conflicts, asynchronous TMA loads, and warp specialization — none of which can be verified from static source inspection alone.',
-      intro_p2: 'Unlike one-shot code generation benchmarks, <strong>WarpCraft</strong> gives each agent a clean sandbox container, an isolated RTX 5090, Nsight Compute counters, and a strict 8-hour wall-clock budget. Every submitted patch must pass randomized FP16/BF16 numerical tolerances before timing is recorded.',
-      pillar1_t: 'Hardware-in-the-Loop', pillar1_d: 'Agents compile with <code>nvcc</code>, inspect SASS &amp; stall counters, and iterate autonomously on real Blackwell silicon.',
+      tldr_body: '<strong>Long-horizon coding agents can close much of the gap to hand-tuned GPU kernels — provided the verifier loop is fast and faithful.</strong> Across 16 synthetic GPU workloads, the leading demo profile reaches a <strong>3.48×</strong> geometric-mean speedup (<strong>79.4%</strong> peak MFU) over the default compiler baseline, yet spends <strong>61%</strong> of its wall-clock budget waiting on compilation and profiling unless incremental verification is enabled.',
+      intro_p1: 'Modern GPU optimization sits at the intersection of micro-architectural reasoning and relentless empirical search. Moving a fused attention or MoE dispatch kernel from 34% to 79% Tensor Core utilization requires coordinating register pressure, shared-memory bank conflicts, asynchronous bulk loads, and warp specialization — none of which can be verified from static source inspection alone.',
+      intro_p2: 'Unlike one-shot code generation benchmarks, <strong>WarpCraft</strong> gives each agent a clean sandbox container, an isolated target GPU, hardware profiler counters, and a strict 8-hour wall-clock budget. Every submitted patch must pass randomized FP16/BF16 numerical tolerances before timing is recorded.',
+      pillar1_t: 'Hardware-in-the-Loop', pillar1_d: 'Agents compile kernels, inspect hardware stall counters, and iterate autonomously on real GPU silicon.',
       pillar2_t: 'Strict Numerical Oracles', pillar2_d: 'Hidden adversarial shapes, non-aligned strides, and deterministic bit-budget checks block silent precision drift.',
       pillar3_t: '8-Hour Open Horizon', pillar3_d: 'No hand-crafted search templates or prompt scaffolds — measuring genuine long-horizon systems reasoning.',
-      sec1_title: 'Overall leaderboard', sec1_sub: 'Geometric-mean performance across all 16 held-out RTX 5090 workloads. Switch metric views to inspect compute saturation and API efficiency.',
+      sec1_title: 'Overall leaderboard', sec1_sub: 'Illustrative geometric-mean performance across 16 synthetic GPU workloads. Switch metric views to inspect compute saturation and token efficiency.',
       tab_speedup: 'Speedup (×)', tab_mfu: 'Peak MFU (%)', tab_efficiency: 'Gain / $10',
-      lb_caption: '<strong>Figure 1.</strong> All agents run identically packaged Docker environments with zero internet access and locked clocks (RTX 5090 · CUDA 13.1). Hover any bar for full pass-rate and token-cost breakdown.',
+      lb_caption: '<strong>Figure 1.</strong> Illustrative synthetic benchmark figures simulating isolated offline containers with locked GPU clocks. Hover any bar for pass-rate and budget breakdown.',
       sec2_title: 'How agents discover speedups over 8 hours', sec2_sub: 'Toggle series to isolate agents, hover anywhere on the plot for synchronized timestamps, or click numbered pins to inspect breakthrough kernel commits.',
       btn_expand: 'Expand View',
       traj_caption: '<strong>Figure 2.</strong> Best-so-far geometric-mean speedup on the 16-workload suite plotted against elapsed wall-clock hours. Dotted plateaus indicate extended compilation, profiler triage, or failed correctness regressions.',
       sec3_title: 'Roofline climbing & the speed of verification',
-      sec3_intro: 'Two bottlenecks govern whether an autonomous agent breaks past the 2× plateau: physically migrating the kernel up the Blackwell roofline, and shrinking verifier latency so more hypotheses survive per GPU-hour. Step through the kernel stages or drag the verification latency slider below.',
+      sec3_intro: 'Two bottlenecks govern whether an autonomous agent breaks past the 2× plateau: physically migrating the kernel up the GPU roofline, and shrinking verifier latency so more hypotheses survive per GPU-hour. Step through the kernel stages or drag the verification latency slider below.',
       slider_label: 'Verifier latency',
       finding_quote: '<strong>Key Finding — The loop runs at the speed of verification.</strong> Cutting per-candidate compile + check turnaround from 120s to 18s multiplies accepted kernel discoveries by <strong>4.6×</strong> without changing the underlying model weights.',
       sec4_title: 'Workload score matrix', sec4_sub: 'Click any workload row to open its kernel trace, roofline counters, and winning optimization diff.',
       ms_prev: '← Previous', ms_next: 'Next →',
-      st_0: '1. Unfused PyTorch', st_1: '2. Tiled SMEM', st_2: '3. Async TMA', st_3: '4. Warp-Specialized',
-      panel_a_k: 'Panel A · Blackwell Roofline', panel_a_t: 'Operating point climbs from memory-bound to Tensor Core ceiling',
+      st_0: '1. Unfused Baseline', st_1: '2. Tiled SMEM', st_2: '3. Async Pipeline', st_3: '4. Warp-Specialized',
+      panel_a_k: 'Panel A · GPU Roofline Model', panel_a_t: 'Operating point climbs from memory-bound to Tensor Core ceiling',
       panel_b_k: 'Panel B · Verification Accounting', panel_b_t: 'Valid mutations discovered in an 8-hour window',
       cat_all: 'All', search_ph: 'Filter workloads...',
       sec5_title: 'Run the harness & cite',
@@ -161,9 +161,9 @@
       nav_overview: '概览', nav_leaderboard: '总榜', nav_trajectories: '演化轨迹',
       nav_explainer: '原理交互', nav_matrix: '算子矩阵', nav_reproduce: '复现与引用',
       hero_eyebrow: '技术报告示例 · FOLIO-WEBLOG SKILL 实测',
-      hero_question: '自主编程智能体能否从零写满 Blackwell Tensor Core？',
-      hero_dek: '我们在单张 RTX 5090 上对六大前沿 Coding Agent 开展 8 小时真实硬件闭环评测，覆盖 16 个生产级 CUDA 算子，系统度量端到端加速比、Tensor Core MFU 与验证闭环效率。',
-      hero_authors: '系统与算子优化研究组 · 示例评测基准套件',
+      hero_question: '自主编程智能体能否从零写满现代 Tensor Core？',
+      hero_dek: '一组示意性的合成基准演示：在单卡 8 小时闭环预算下对比六个虚构智能体配置在 16 个 GPU 算子上的端到端加速比、Tensor Core MFU 与验证闭环效率。',
+      hero_authors: '合成基准演示套件 · 示例页面',
       hero_date: '2026 年 12 月',
       cta_leaderboard: '查看总榜', cta_trajectories: '探索优化轨迹',
       cta_explainer: 'Roofline 交互实验', cta_reproduce: '本地复现',
@@ -173,26 +173,26 @@
       toc_trajectories: '8 小时优化轨迹', toc_explainer: 'Roofline 与验证闭环',
       toc_matrix: '16 算子明细矩阵', toc_reproduce: '复现与引用',
       sec0_title: '为什么自主算子优化是对 AI 基础设施的终极压测',
-      tldr_body: '<strong>长周期编程智能体在独立 CUDA 算子上已逼近资深 GPU 工程师水准——前提是验证闭环足够快且足够严谨。</strong>在 16 个 Blackwell 留出算子上，领先 Agent 相对 PyTorch <code>torch.compile</code> 取得 <strong>3.48×</strong> 几何平均加速（峰值 MFU <strong>79.4%</strong>）；但若未启用增量验证，其 <strong>61%</strong> 的墙钟时间都会消耗在编译与性能采集等待上。',
-      intro_p1: '现代 GPU 算子优化位于微架构推理与高强度实证搜索的交汇点。将融合注意力或 MoE 分发算子从 34% 推升至 79% Tensor Core 利用率，必须协同处理寄存器压力、共享内存 Bank Conflict、异步 TMA 搬运与 Warp 特化——仅凭静态代码审查无法验证其中任何一步。',
-      intro_p2: '与一次性代码生成榜单不同，<strong>WarpCraft</strong> 为每个智能体提供干净的隔离容器、独占 RTX 5090、Nsight Compute 硬件计数器与严格的 8 小时墙钟预算。每次提交都必须先通过随机 FP16/BF16 对抗精度校验，成绩才会被记入轨迹。',
-      pillar1_t: '真实硬件闭环', pillar1_d: '智能体直接调用 <code>nvcc</code> 编译、解析 SASS 与停顿计数器，在真实 Blackwell 芯片上自主迭代。',
+      tldr_body: '<strong>长周期编程智能体在独立 GPU 算子上能够显著逼近手写性能——前提是验证闭环足够快且足够严谨。</strong>在这组 16 算子合成演示中，领先配置相对默认编译基线取得 <strong>3.48×</strong> 几何平均加速（峰值 MFU <strong>79.4%</strong>）；但若未启用增量验证，其 <strong>61%</strong> 的墙钟时间都会消耗在编译与性能采集等待上。',
+      intro_p1: '现代 GPU 算子优化位于微架构推理与高强度实证搜索的交汇点。将融合注意力或 MoE 分发算子从 34% 推升至 79% Tensor Core 利用率，必须协同处理寄存器压力、共享内存 Bank Conflict、异步批量搬运与 Warp 特化——仅凭静态代码审查无法验证其中任何一步。',
+      intro_p2: '与一次性代码生成榜单不同，<strong>WarpCraft</strong> 为每个智能体提供干净的隔离容器、独占目标 GPU、硬件性能计数器与严格的 8 小时墙钟预算。每次提交都必须先通过随机 FP16/BF16 对抗精度校验，成绩才会被记入轨迹。',
+      pillar1_t: '真实硬件闭环', pillar1_d: '智能体直接编译算子、解析硬件停顿计数器，并在目标芯片上持续迭代。',
       pillar2_t: '严格数值预言机', pillar2_d: '隐藏非对齐张量形状、对抗分布与确定性误差上限，彻底拦截静默精度漂移。',
-      pillar3_t: '8 小时开放视野', pillar3_d: '不预设搜索模板与脚手架约束，真实评估长程系统工程与性能调试能力。',
-      sec1_title: '综合性能总榜', sec1_sub: '16 个 RTX 5090 留出算子的几何平均表现。点击分段控制器切换加速比、算力饱和度与单位成本收益视图。',
+      pillar3_t: '8 小时开放视野', pillar3_d: '不预设搜索模板与脚手架约束，评估长程系统工程与性能调试能力。',
+      sec1_title: '综合性能总榜', sec1_sub: '16 个合成 GPU 算子的示意几何平均表现。点击分段控制器切换加速比、算力饱和度与单位成本收益视图。',
       tab_speedup: '加速比 (×)', tab_mfu: '峰值 MFU (%)', tab_efficiency: '每 $10 收益',
-      lb_caption: '<strong>图 1.</strong> 所有智能体运行在完全一致的离线 Docker 环境中并锁定 GPU 频率（RTX 5090 · CUDA 13.1）。',
+      lb_caption: '<strong>图 1.</strong> 示意性合成评测数据，模拟离线容器与锁频测试环境。',
       sec2_title: '智能体如何在 8 小时内持续发掘加速', sec2_sub: '点击图例可开关或隔离单条曲线，悬停任意时刻查看同步对比，点击曲线上的编号锚点即可拆解关键优化提交。',
       btn_expand: '放大查看',
       traj_caption: '<strong>图 2.</strong> 16 个算子套件的迄今最佳几何平均加速比随墙钟时间变化曲线。平台期通常对应编译等待、Profiler 诊断或精度回退排查。',
       sec3_title: '爬升 Roofline 与验证闭环的速度极限',
-      sec3_intro: '决定智能体能否突破 2× 平台期的两大核心瓶颈：一是物理层面沿 Blackwell Roofline 爬升至算力天花板，二是压缩单次验证延迟以提升单位 GPU 小时的有效假设吞吐。点击下方阶段按钮或拖动验证延迟滑块实时观察变化。',
+      sec3_intro: '决定智能体能否突破 2× 平台期的两大核心瓶颈：一是物理层面沿 GPU Roofline 爬升至算力天花板，二是压缩单次验证延迟以提升单位 GPU 小时的有效假设吞吐。点击下方阶段按钮或拖动验证延迟滑块实时观察变化。',
       slider_label: '单次验证延迟',
       finding_quote: '<strong>核心发现 — 自我改进的速度由验证闭环决定。</strong>在不改动任何模型权重的前提下，将单次编译与校验耗时从 120s 压缩至 18s，8 小时内发现的有效算子优化数量跃升 <strong>4.6×</strong>。',
-      sec4_title: '逐算子成绩矩阵', sec4_sub: '点击任意算子行即可打开模态追踪视图，查看 Roofline 指标与获胜 CUDA 优化片段。',
+      sec4_title: '逐算子成绩矩阵', sec4_sub: '点击任意算子行即可打开模态追踪视图，查看 Roofline 指标与获胜优化片段。',
       ms_prev: '← 上一里程碑', ms_next: '下一里程碑 →',
-      st_0: '1. 未融合基线', st_1: '2. SMEM 分块', st_2: '3. 异步 TMA', st_3: '4. Warp 特化',
-      panel_a_k: '图 A · Blackwell Roofline 模型', panel_a_t: '工作点从访存受限爬升至 Tensor Core 算力天花板',
+      st_0: '1. 未融合基线', st_1: '2. SMEM 分块', st_2: '3. 异步流水线', st_3: '4. Warp 特化',
+      panel_a_k: '图 A · GPU Roofline 模型', panel_a_t: '工作点从访存受限爬升至 Tensor Core 算力天花板',
       panel_b_k: '图 B · 验证吞吐核算', panel_b_t: '8 小时墙钟窗口内发现的有效算子优化数',
       cat_all: '全部', search_ph: '搜索算子名称或维度…',
       sec5_title: '复现实验与引用',
@@ -311,15 +311,15 @@
   const METRIC_META = {
     speedup: {
       max: 4.0, ref: 1.0, refLabel: 'Baseline (1.00×)',
-      axis: 'Geometric-mean speedup over PyTorch Eager + torch.compile (higher is better)',
+      axis: 'Geometric-mean speedup over default compiler baseline (higher is better)',
       ticks: ['0×', '1×', '2×', '3×', '4×'],
       fmt: (v) => `${v.toFixed(2)}×`,
       unit: '×',
       sub: (a) => a.id === 'stock' ? 'baseline' : `+${((a.speedup - 1) * 100).toFixed(0)}%`
     },
     mfu: {
-      max: 100, ref: 34.2, refLabel: 'Stock MFU (34.2%)',
-      axis: 'Peak Blackwell FP16/FP8 Tensor Core Model FLOPs Utilization (higher is better)',
+      max: 100, ref: 34.2, refLabel: 'Baseline MFU (34.2%)',
+      axis: 'Peak FP16/FP8 Tensor Core Model FLOPs Utilization (higher is better)',
       ticks: ['0%', '25%', '50%', '75%', '100%'],
       fmt: (v) => `${v.toFixed(1)}%`,
       unit: '%',
@@ -515,7 +515,7 @@
       if (!state.visibleAgents.has(agent.id)) continue;
       const col = cssVar(agent.colorVar);
       const isDim = state.hoverAgent && state.hoverAgent !== agent.id;
-      const isFocus = state.hoverAgent === agent.id || agent.id === 'opus';
+      const isFocus = state.hoverAgent === agent.id || agent.id === 'alpha';
 
       ctx.save();
       ctx.globalAlpha = isDim ? 0.18 : (agent.id === 'stock' ? 0.65 : 1);
@@ -583,7 +583,7 @@
 
     // Position accessible HTML milestone pins on leading curve
     if (withPins) {
-      const showPins = state.visibleAgents.has('opus');
+      const showPins = state.visibleAgents.has('alpha');
       trajPins.innerHTML = showPins ? MILESTONES.map((ms, i) => `
         <button type="button" class="traj-pin"
           style="left:${xMap(ms.t)}px; top:${yMap(ms.y)}px;"
@@ -605,7 +605,7 @@
 
   function renderMilestoneCard() {
     const ms = MILESTONES[state.activeMilestone];
-    document.getElementById('ms-badge').textContent = `Milestone ${ms.idx} / ${MILESTONES.length} · Claude Opus 4.6`;
+    document.getElementById('ms-badge').textContent = `Milestone ${ms.idx} / ${MILESTONES.length} · Agent Alpha`;
     document.getElementById('ms-title').textContent = ms.title;
     document.getElementById('ms-desc').textContent = ms.desc;
     document.getElementById('ms-metrics').innerHTML = ms.metrics
@@ -676,7 +676,7 @@
     const mapX = (ai) => pad.l + ((Math.log2(ai) - Math.log2(4)) / (Math.log2(512) - Math.log2(4))) * (W - pad.l - pad.r);
     const mapY = (tf) => pad.t + (1 - (Math.log2(tf) - Math.log2(8)) / (Math.log2(260) - Math.log2(8))) * (H - pad.t - pad.b);
 
-    // Blackwell ceiling: BW = 1.79 TB/s -> tf = 1.79 * ai; Peak FP16 TC = 209 TFLOP/s (ridge ~116.7 FLOP/B)
+    // Hardware roofline ceiling: BW = 1.79 TB/s -> tf = 1.79 * ai; Peak FP16 TC = 209 TFLOP/s (ridge ~116.7 FLOP/B)
     const ridgeAI = 209 / 1.79;
     const roofPath = `M ${mapX(4).toFixed(1)} ${mapY(4 * 1.79).toFixed(1)} L ${mapX(ridgeAI).toFixed(1)} ${mapY(209).toFixed(1)} L ${mapX(512).toFixed(1)} ${mapY(209).toFixed(1)}`;
 
@@ -913,7 +913,7 @@
   // Expand trajectory button -> modal canvas
   document.getElementById('zoom-traj-btn').addEventListener('click', () => {
     document.getElementById('dlg-kicker').textContent = 'EXPANDED FIGURE · FIGURE 2';
-    document.getElementById('dlg-title').textContent = '8-Hour Optimization Trajectories (RTX 5090)';
+    document.getElementById('dlg-title').textContent = '8-Hour Optimization Trajectories (Illustrative)';
     document.getElementById('dlg-sub').textContent = 'High-DPI expanded canvas view of active agent trajectories.';
     document.getElementById('dlg-body').innerHTML = `<canvas id="modal-traj-canvas" style="width:100%; height:min(58vh, 480px); display:block;"></canvas>`;
     dialog.showModal();

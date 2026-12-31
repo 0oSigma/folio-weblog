@@ -1,0 +1,227 @@
+/* ==========================================================================
+   LatentField · Archetype 1 (band-stage) Styles
+   Inspired by latent-space-programming.github.io
+   ========================================================================== */
+
+.skip-link {
+  position: absolute; left: 16px; top: 8px; z-index: 100;
+  transform: translateY(-160%); padding: 8px 14px; border-radius: 8px;
+  background: var(--ink); color: var(--bg); font-size: 13px; font-weight: 600;
+}
+.skip-link:focus { transform: none; }
+
+/* Band Header Tight Fit + Tools */
+.ae-band { padding-bottom: 22px; }
+.ae-band-head { padding: clamp(24px, 3.6vw, 38px) 0 16px; }
+.ae-ledger { margin-top: 16px; padding-top: 14px; }
+.band-tools { display: flex; align-items: center; gap: 8px; padding-top: 4px; }
+.band-lang {
+  display: inline-flex; padding: 2px; border-radius: 999px;
+  border: 1px solid var(--band-rule); background: color-mix(in srgb, var(--surface) 55%, transparent);
+}
+.band-lang button {
+  border: 0; background: transparent; cursor: pointer;
+  padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; color: var(--band-ink-2);
+}
+.band-lang button[aria-pressed="true"] {
+  background: var(--band-ink); color: var(--band); font-weight: 600;
+}
+.circle-btn {
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; padding: 0;
+  border: 1px solid var(--band-rule); background: transparent; color: var(--band-ink-2); cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.circle-btn:hover { color: var(--band-ink); border-color: var(--band-ink-2); }
+.ic-sun { display: none; }
+:root[data-theme="dark"] .ic-sun { display: block; }
+:root[data-theme="dark"] .ic-moon { display: none; }
+
+/* 16:9 Live Dark Showcase Stage inside the Band */
+.stage-box { margin-top: 14px; }
+.hc-stage {
+  position: relative; aspect-ratio: 16 / 9; max-height: 492px; width: 100%; border-radius: 14px; overflow: hidden;
+  background: #090b0f; border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 72px -34px rgba(10, 12, 16, 0.52);
+}
+.hc-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hc-top {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 2;
+  padding: 20px 22px 54px; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+  background: linear-gradient(rgba(7, 8, 12, 0.78), rgba(7, 8, 12, 0));
+  pointer-events: none; color: #f6f3ec;
+}
+.hc-head { display: grid; gap: 5px; min-width: 0; }
+.hc-tag {
+  font: 600 11px/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase;
+  color: #ffb846;
+}
+.hc-title {
+  font: 600 clamp(1rem, 2vw, 1.48rem)/1.2 var(--font-display); letter-spacing: -0.016em;
+  color: #f6f3ec; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+.hc-pill-badge {
+  display: inline-block; padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+  font: 500 11.5px/1 var(--font-mono); color: #f6f3ec;
+  background: rgba(255, 255, 255, 0.13); border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.hc-bottom-readout {
+  position: absolute; left: 20px; bottom: 16px; z-index: 2;
+  display: flex; flex-wrap: wrap; gap: 16px; pointer-events: none;
+  padding: 7px 12px; border-radius: 999px;
+  background: rgba(11, 13, 18, 0.68); border: 1px solid rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font: 500 12px/1 var(--font-mono); color: rgba(246, 243, 236, 0.78); font-variant-numeric: tabular-nums;
+}
+.hc-bottom-readout strong { color: #ffb846; font-weight: 600; }
+
+/* Stage Control Bar */
+.hc-bar {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+  gap: 10px 18px; margin-top: 12px;
+}
+.hc-note { margin: 0; flex: 1 1 320px; font-size: 13.5px; line-height: 1.48; color: var(--band-ink-2); }
+.hc-ctl { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.steer-toggle {
+  height: 32px; padding: 0 13px 0 10px; display: inline-flex; align-items: center; gap: 8px;
+  border-radius: 999px; border: 1px solid var(--band-rule); cursor: pointer;
+  background: color-mix(in srgb, var(--surface) 60%, transparent);
+  color: var(--band-ink); font-size: 12.5px; font-weight: 550;
+}
+.steer-toggle::before {
+  content: ""; width: 24px; height: 13px; border-radius: 999px;
+  background: var(--band-rule);
+  background-image: radial-gradient(circle at 6.5px 6.5px, var(--surface) 4.5px, transparent 5px);
+  transition: background-color 0.16s ease;
+}
+.steer-toggle[aria-pressed="true"] { border-color: var(--accent); }
+.steer-toggle[aria-pressed="true"]::before {
+  background-color: var(--accent);
+  background-image: radial-gradient(circle at 17.5px 6.5px, #fff 4.5px, transparent 5px);
+}
+.stage-btn {
+  height: 32px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--band-rule); background: color-mix(in srgb, var(--surface) 60%, transparent);
+  color: var(--band-ink); font-size: 12.5px; font-weight: 500; cursor: pointer;
+}
+.stage-btn:hover { border-color: var(--band-ink-2); }
+.hc-nav {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: 500 12px/1 var(--font-mono); color: var(--band-ink-2); font-variant-numeric: tabular-nums;
+}
+.hc-nav button {
+  width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; padding: 0;
+  border: 1px solid var(--band-rule); background: color-mix(in srgb, var(--surface) 60%, transparent);
+  color: var(--band-ink); cursor: pointer;
+}
+.hc-nav button:hover { border-color: var(--band-ink-2); }
+.hc-nav span { min-width: 3.4em; text-align: center; }
+
+/* Collapsible Left TOC Shell (starts BELOW the band!) */
+.lsp-shell {
+  max-width: 1320px; margin: 0 auto; padding: 0 var(--gutter) 96px;
+  display: grid; grid-template-columns: 196px minmax(0, 1fr); column-gap: 32px;
+  transition: grid-template-columns 0.22s var(--ease);
+}
+body.toc-off .lsp-shell { grid-template-columns: 112px minmax(0, 1fr); }
+.lsp-side { position: sticky; top: 20px; align-self: start; padding-top: 38px; }
+.toc-toggle-btn {
+  height: 32px; padding: 0 12px 0 10px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink-2); font-size: 12px; font-weight: 550;
+}
+.toc-toggle-btn:hover { color: var(--ink); border-color: var(--line-2); }
+.lsp-toc { margin-top: 16px; transition: opacity 0.18s ease; }
+body.toc-off .lsp-toc { opacity: 0; pointer-events: none; height: 0; overflow: hidden; }
+.lsp-toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--line); }
+.lsp-toc a {
+  display: block; padding: 6px 0 6px 12px; margin-left: -1px;
+  border-left: 1.5px solid transparent; color: var(--muted); font-size: 13px; line-height: 1.38;
+  text-decoration: none;
+}
+.lsp-toc a:hover { color: var(--ink); }
+.lsp-toc a[aria-current="true"] { color: var(--ink); font-weight: 600; border-left-color: var(--accent); }
+
+/* 720px Reading Column + 1040px Breakout Figures */
+.lsp-body { min-width: 0; }
+.lsp-sec { padding-top: 64px; }
+.lsp-body > .lsp-sec:first-child { padding-top: 40px; }
+.col { max-width: 720px; margin: 0 auto; }
+.wide { max-width: 1020px; margin: 28px auto 0; }
+.flow > * + * { margin-top: 15px; }
+.kicker { font: 600 11px/1.2 var(--font-mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--accent-ink); }
+.lsp-sec h2 { font: 650 clamp(1.5rem, 2.6vw, 2rem)/1.16 var(--font-display); letter-spacing: -0.025em; }
+.col p { color: var(--ink-2); font-size: 16.5px; line-height: 1.72; }
+.col code { font-family: var(--font-mono); font-size: 0.88em; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; color: var(--ink); }
+
+/* 3-Step Pipeline Cards */
+.pipe-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;
+}
+.pipe-grid li {
+  display: flex; flex-direction: column; gap: 8px;
+  padding: 18px 18px 16px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--line);
+}
+.pipe-step { font: 600 10.5px/1 var(--font-mono); letter-spacing: 0.08em; color: var(--accent-ink); }
+.pipe-grid h3 { font: 600 16px/1.3 var(--font-display); letter-spacing: -0.015em; }
+.pipe-grid p { margin: 0; font-size: 13.5px; line-height: 1.58; color: var(--ink-2); }
+.pipe-grid code {
+  margin-top: auto; padding: 8px 10px; border-radius: 7px;
+  background: var(--surface-2); font: 400 11.5px/1.45 var(--font-mono); color: var(--ink);
+  overflow-x: auto;
+}
+
+/* Interactive Sensitivity Explorer */
+.explorer-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px 20px; margin-bottom: 24px;
+}
+.gain-ctl {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums;
+}
+.gain-ctl input { width: 150px; accent-color: var(--accent); cursor: pointer; }
+.gain-ctl output { font: 600 13px/1 var(--font-mono); color: var(--ink); min-width: 3.5ch; text-align: right; }
+.panel-k { font: 600 11px/1.2 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.panel-h { font: 600 15.5px/1.3 var(--font-display); letter-spacing: -0.012em; margin-bottom: 12px; }
+.ed-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.panel-cap { margin: 10px 0 0; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.tbl-note { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+
+/* BibTeX */
+.bib-box {
+  position: relative; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 10px; padding: 16px 18px;
+}
+.bib-box pre { margin: 0; overflow-x: auto; padding-right: 68px; }
+.bib-box code { font: 400 12.5px/1.68 var(--font-mono); color: var(--ink-2); background: none; padding: 0; }
+.bib-copy-btn {
+  position: absolute; top: 12px; right: 12px; padding: 5px 10px; border-radius: 6px;
+  border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink);
+  font-size: 12px; font-weight: 550; cursor: pointer;
+}
+.bib-copy-btn:hover { border-color: var(--ink); }
+
+/* Footer */
+.lsp-foot { border-top: 1px solid var(--line); }
+.lsp-foot-in {
+  max-width: 1120px; margin: 0 auto; padding: 24px var(--gutter) 44px;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+  font-size: 13px; color: var(--muted);
+}
+.lsp-foot code { font-family: var(--font-mono); font-size: 0.9em; color: var(--ink-2); }
+
+@media (max-width: 1060px) {
+  .lsp-shell, body.toc-off .lsp-shell { grid-template-columns: minmax(0, 1fr); }
+  .lsp-side { position: static; padding-top: 24px; }
+  .pipe-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .hc-stage { aspect-ratio: 4 / 3; }
+  .hc-top { padding: 14px 14px 42px; }
+  .hc-pill-badge { display: none; }
+}
