@@ -1,16 +1,13 @@
 ---
 name: hairline-web
 description: >-
-  Design and build refined, Apple-flavored ("apple果味") editorial websites
-  across ANY domain — product showcases, interactive science/craft explainers,
-  data journalism, design & architecture monographs, financial/macro reports,
-  documentation portals, and AI/research benchmarks — featuring daylight-first
-  paper surfaces, 1px hairline architecture, disciplined single-accent palettes,
-  optical sans+serif typography with tabular-nums, frosted sticky chrome, Apple
-  segmented controls, and zero-chartjunk interactive SVG/Canvas visualizations.
-  Use whenever the user asks for an Apple-style / Cupertino-minimal / "果味" /
-  high-taste editorial webpage, interactive explainer, product launch page,
-  data story, portfolio report, or academic project site.
+  Build clean, interactive research blogs, academic project pages, and benchmark
+  portals — plus high-taste editorial explainers, product launches, and data
+  stories across any domain — with daylight paper surfaces, 1px hairlines,
+  single-accent palettes, optical sans+serif typography, tabular-nums, frosted
+  sticky headers, segmented controls, and interactive SVG/Canvas charts. Use
+  whenever the user wants a research blog, paper project page, benchmark site,
+  or Apple-inspired / "果味" / editorial interactive webpage.
 ---
 
 # Hairline Web (`hairline-web`)

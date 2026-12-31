@@ -1,83 +1,122 @@
 # hairline-web
 
-An Agent Skill for designing and building calm, high-taste editorial websites — featuring daylight-first paper surfaces, `1px` hairline architecture, disciplined single-accent palettes, optical sans+serif typography with `tabular-nums`, frosted sticky chrome, Apple-inspired segmented controls, and zero-chartjunk interactive SVG/Canvas visualizations.
+An Agent Skill for building clean, interactive **research blogs** and **project pages** (also works well for other domains).
 
-一套面向 AI Agent 的通用网页美学 Skill，提炼出**日光纸面基底 + `1px` 极细发丝线 + 单主色纪律 + 衬线/无衬线光学排版（全站 `tabular-nums`）+ 克制毛玻璃顶栏 + 零冗余交互图表**的设计体系，适用于产品发布页、跨领域专题/感官专刊、数据新闻、宏观报告与科研评测主页。
-
----
-
-## Live Demos · 在线示例
-
-- **Showcase Hub**: https://0osigma.github.io/hairline-web/
-- **Cross-Domain Demo · BrewAtlas** (*Specialty Coffee Extraction Physics & Single-Origin Monograph* · `editorial-teal`): https://0osigma.github.io/hairline-web/brewatlas/
-- **Technical Benchmark Demo · WarpCraft** (*Blackwell CUDA Kernel Optimization Showcase* · `paper-amber`): https://0osigma.github.io/hairline-web/warpcraft/
-
-Both demos include live **4-preset color dot switching**, **Light / Dark mode**, **EN / 中文 bilingual toggle**, Retina Canvas trajectories, interactive SVG models, searchable matrices, and native `<dialog>` modals.
+一个用来做干净、高质感**科研 Blog / 项目主页**的 Agent Skill，同样适用于其他领域的交互式长文与专题展示页。
 
 ---
 
-## Installation · 安装使用
+## Live Demos · 在线效果
 
-### Option 1: Install via `skills` CLI (Antigravity / Claude Code / Codex / Cursor)
+### 1. Research Blog & Benchmark Showcase — [WarpCraft](https://0osigma.github.io/hairline-web/warpcraft/) (`paper-amber`)
+
+<p align="center">
+  <a href="https://0osigma.github.io/hairline-web/warpcraft/">
+    <img src="assets/warpcraft-hero.png" alt="WarpCraft Hero" width="100%">
+  </a>
+</p>
+
+<table>
+  <tr>
+    <td width="50%">
+      <a href="https://0osigma.github.io/hairline-web/warpcraft/#leaderboard">
+        <img src="assets/warpcraft-leaderboard.png" alt="WarpCraft Leaderboard" width="100%">
+      </a>
+    </td>
+    <td width="50%">
+      <a href="https://0osigma.github.io/hairline-web/warpcraft/#trajectories">
+        <img src="assets/warpcraft-trajectories.png" alt="WarpCraft Trajectories" width="100%">
+      </a>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <a href="https://0osigma.github.io/hairline-web/warpcraft/#explainer">
+    <img src="assets/warpcraft-explainer.png" alt="WarpCraft Interactive Roofline & Verification Explainer" width="88%">
+  </a>
+</p>
+
+> Live demo: https://0osigma.github.io/hairline-web/warpcraft/ (supports 4 presets, Light/Dark mode, and EN/中文 toggle in the top bar)
+
+---
+
+### 2. Cross-Domain Example — [BrewAtlas](https://0osigma.github.io/hairline-web/brewatlas/) (`editorial-teal`)
+
+To verify the skill isn't locked to AI/CS papers, here's a coffee extraction monograph generated with the same skill:
+
+<table>
+  <tr>
+    <td width="50%">
+      <a href="https://0osigma.github.io/hairline-web/brewatlas/">
+        <img src="assets/brewatlas-hero.png" alt="BrewAtlas Hero" width="100%">
+      </a>
+    </td>
+    <td width="50%">
+      <a href="https://0osigma.github.io/hairline-web/brewatlas/#control-chart">
+        <img src="assets/brewatlas-lab.png" alt="BrewAtlas Interactive Extraction Lab" width="100%">
+      </a>
+    </td>
+  </tr>
+</table>
+
+> Live demo: https://0osigma.github.io/hairline-web/brewatlas/ · All demos hub: https://0osigma.github.io/hairline-web/
+
+---
+
+## Install · 安装
 
 ```bash
+# Install via skills CLI (Antigravity / Claude Code / Codex / Cursor)
 npx skills add 0oSigma/hairline-web
 ```
 
-### Option 2: Clone directly into your global skills directory
+Or clone directly into your global skills directory:
 
 ```bash
 git clone https://github.com/0oSigma/hairline-web.git ~/.agents/skills/hairline-web
 ```
 
-Once installed, simply prompt your agent:
+Usage prompt example:
 
-> "Build an interactive webpage about \<your topic\> using the `hairline-web` skill."
-> 「用 `hairline-web` 风格做一个关于 \<你的主题\> 的交互式专题网页。」
+> "Build an interactive research blog for my paper using the `hairline-web` skill."
+> 「用 `hairline-web` 给我的论文 / 项目做一个交互式科研 Blog 页面。」
 
 ---
 
-## What's Inside · 目录结构
+## Presets & Tools · 主题预设与自检
 
-```text
-hairline-web/
-├── SKILL.md                       # Core workflow, cross-domain mapping & anti-slop guardrails
-├── references/
-│   ├── design-tokens.md           # 4 curated light/dark presets, typography scale, motion & shadows
-│   ├── component-patterns.md      # 12 HTML/CSS/JS recipes (frosted nav, KPI strip, segmented controls, etc.)
-│   └── reference-anatomy.md       # Design breakdown of the 6 inspiration sites
-├── resources/
-│   └── base-tokens.css            # Drop-in CSS foundation (presets, dark mode, a11y, print)
-├── scripts/
-│   └── audit_page.py              # Static quality & anti-slop craft auditor
-└── docs/                          # GitHub Pages live showcase & two interactive demos
-    ├── index.html
-    ├── warpcraft/                 # AI Infra / CUDA benchmark demo
-    └── brewatlas/                 # Specialty coffee physics monograph demo
+Switch presets via `<html data-preset="...">` and dark mode via `<html data-theme="dark">`:
+
+| Preset | Light Surface | Accent |
+| :--- | :--- | :--- |
+| `paper-amber` | `#F4F5F2` | `#D29B1C` |
+| `studio-cobalt` | `#FFFFFF` | `#345CCE` |
+| `editorial-teal` | `#FFFFFF` | `#0A6F63` |
+| `scholar-rose` | `#FFFFFF` | `#BD3566` |
+
+Run the included audit script on any generated HTML page:
+
+```bash
+python3 scripts/audit_page.py docs/warpcraft/index.html
 ```
 
 ---
 
-## 4 Curated Presets · 四套主题预设
+## Structure
 
-| Preset | Light Canvas | Signature Accent | Ideal Domains |
-| :--- | :--- | :--- | :--- |
-| `paper-amber` | Warm Alabaster `#F4F5F2` | Amber `#D29B1C` | Flagship research narratives, design monographs, product stories |
-| `studio-cobalt` | Pure White `#FFFFFF` | Cobalt `#345CCE` | Benchmarks, product launches, documentation portals |
-| `editorial-teal` | Crisp Mist `#FFFFFF` / `#F3F6F5` | Forest Teal `#0A6F63` | Systems essays, sensory/science explainers, bilingual reports |
-| `scholar-rose` | Pure White `#FFFFFF` | Editorial Rose `#BD3566` | Long-form serif monographs, scholarly publications |
-
-Switch presets cleanly via `<html data-preset="paper-amber|studio-cobalt|editorial-teal|scholar-rose">` and dark mode via `<html data-theme="dark">`.
-
----
-
-## Static Craft Auditor · 工艺自检脚本
-
-Validate any generated page against the `hairline-web` checklist (`tabular-nums`, fluid `clamp()`, semantic landmarks, `:focus-visible`, `prefers-reduced-motion`, `@media print`, restrained `backdrop-filter`, and anti-neon-slop checks):
-
-```bash
-python3 scripts/audit_page.py docs/brewatlas/index.html
-python3 scripts/audit_page.py docs/warpcraft/index.html
+```text
+hairline-web/
+├── SKILL.md                       # Workflow, layout archetypes & guardrails
+├── references/
+│   ├── design-tokens.md           # Light/dark presets, typography & spacing
+│   ├── component-patterns.md      # Reusable HTML/CSS/JS component recipes
+│   └── reference-anatomy.md       # Notes on the 6 reference research pages
+├── resources/
+│   └── base-tokens.css            # Drop-in CSS foundation
+├── scripts/
+│   └── audit_page.py              # Static quality check script
+└── docs/                          # GitHub Pages demos (warpcraft & brewatlas)
 ```
 
 ---
